@@ -1,0 +1,11 @@
+{
+  "name": "bovyn-extractor",
+  "version": "1.0.0",
+  "description": "A prop-firm selection tool for futures traders. Scores 12+ proprietary trading firms across 9 weighted dimensions and reverse-calculates a best-fit funded-account stack from a cash target.",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT"
+}

@@ -2200,4 +2200,36 @@ function init() {
   initPlanner();
 }
 
-document.addEventListener('DOMContentLoaded', init);
+if (typeof document !== 'undefined') {
+  document.addEventListener('DOMContentLoaded', init);
+}
+
+// Expose pure logic for Node-based tests without affecting the browser.
+// In the browser `module` is undefined, so this block is skipped and the
+// <script src="app.js"> tag keeps working exactly as before.
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    // data
+    FIRMS,
+    CATEGORIES,
+    REPUTATION,
+    CONTRACTS,
+    FIRM_PLATFORMS,
+    makeFirm,
+    // scoring
+    clamp,
+    calcTrustReputation,
+    calcRuleSimplicity,
+    calcSurvivability,
+    calcPayoutSpeed,
+    calcPayoutCeiling,
+    calcAlgoFriendly,
+    calcBeginnerFriendly,
+    calcCapitalEfficiency,
+    calcScalability,
+    calcAllScores,
+    // roi + goal planner
+    calcROI,
+    runPlanner,
+  };
+}
