@@ -1,0 +1,2077 @@
+====================================================================================================
+BOVYN EXTRACTOR — COMPLETE SCORING DATA FOR REVIEW
+Generated: April 3, 2026
+Scoring Engine v2 — 9 categories, 0-100 composite
+====================================================================================================
+
+
+================================================================================
+SECTION 1: SCORING METHODOLOGY
+================================================================================
+
+COMPOSITE = TR(15) + RS(10) + SV(18) + PS(12) + PC(9) + AF(10) + BF(9) + CE(12) + SC(5) = 0-100
+
+Category          | Max | Weight | Description
+--------------------------------------------------------------------------------
+Trust & Reputation |  15 |  15%   | Community trust, payout reliability, track record
+Rule Simplicity    |  10 |  10%   | How few rules a trader must memorize
+Survivability      |  18 |  18%   | How forgiving the drawdown/loss rules are
+Payout Speed       |  12 |  12%   | How fast money hits the trader's bank
+Payout Ceiling     |   9 |   9%   | Max extractable profit per month
+Algo Friendly      |  10 |  10%   | Compatibility with automated/bot trading
+Beginner Friendly  |   9 |   9%   | Ease of entry for new traders
+Capital Efficiency |  12 |  12%   | Cost-to-funding ratio + ongoing burn
+Scalability        |   5 |   5%   | Ability to run multiple accounts / grow
+
+
+TRUST & REPUTATION v2 FORMULA (max 15):
+  Start at 15
+  Trustpilot < 3.5: -4 | < 4.0: -3 | < 4.3: -1
+  Payout issues frequent: -6 | some: -3 | rare: -1
+  Age <=2yr: -5 | <=3yr: -3 | <=4yr: -1 | >=8yr: +1
+  Community small: -3 | growing: -2
+  Known issues >=4: -3 | >=2: -1
+  Rule changes: -2
+
+
+RULE SIMPLICITY v2 FORMULA (max 10):
+  Start at 10
+  Consistency rule (>=50%): -1 | (>=35%): -1 | (other): -2
+  Daily loss limit: -1 | Scaling plan: -1 | News restricted: -1
+  Multi-phase rules: -1 | Min days > 5: -1 | No overnight: -1
+  Combo penalty: 3+ of {consistency, DLL, scaling, multi-phase}: -1
+
+
+SURVIVABILITY v2 FORMULA (max 18):
+  Start at 18
+  Trailing intraday: -4 | Trailing EOD: -2 | Static: 0
+  DD% <=3%: -2 | <=4%: -1
+  DLL (normalized to 50K) < $1500: -2 | <= $2000: -1
+  Drawdown never locks: -2 | Locks at target: +2
+  Target/DD ratio > 1.8: -2 | > 1.5: -1
+  DLL <= 50% of total DD: -1 (compression penalty)
+
+
+PAYOUT SPEED v2 FORMULA (max 12):
+  Start at 12
+  First payout > 10 days: -3 | >= 6 days: -2
+  Processing > 3 days: -1
+  Payouts/month = 1: -2 | = 2: -1
+  Buffer zone: -2 | Activation > $100: -1 | Daily payouts: +1
+
+
+PAYOUT CEILING v2 FORMULA (max 9):
+  Start at 9
+  Cap < $2K: -3 | <= $4K: -2 | <= $10K: -1 | null(uncapped): 0
+  Split < 80%: -2 | < 90%: -1
+  First $X at 100% >= $10K: +2
+  Buffer zone: -1
+
+
+ALGO FRIENDLY v2 FORMULA (max 10):
+  Start at 10
+  Bots banned: -4 | Semi-auto only: -2 | Copy restricted: -2
+  No API: -2 | Manual journal: -1 | News blackout: -1
+  Full auto allowed: +2
+
+
+BEGINNER FRIENDLY v2 FORMULA (max 9):
+  Start at 9
+  Target > 6%: -2 | >= 5%: -1
+  No free trial: -1 | Complex multi-phase: -1
+  Monthly fee > $150: -2 | >= $100: -1
+  Target/DD > 1.8: -1 | First payout > 12 days: -1 | Activation > $100: -1
+  Can pass in 1 day: +1 | Reset fee $1-59: +1
+
+
+CAPITAL EFFICIENCY v2 FORMULA (max 12):
+  Start at 12
+  Total cost (eval+activation) > $400: -4 | > $300: -3 | >= $200: -2 | >= $100: -1
+  Monthly recurring funded: -2 | Hidden fees: -1 | All fees included: +2
+  Monthly fee > $200: -2 | > $100: -1
+  Reset fee > $150: -1
+
+
+SCALABILITY FORMULA (max 5, unchanged):
+  Start at 5
+  Max accounts <= 3: -2 | <= 5: -1
+  No copy trade: -1 | Max size < $150K: -1
+  Max accounts >= 10: +1
+
+
+
+================================================================================
+SECTION 2: REPUTATION DATA (All 12 Firms)
+================================================================================
+
+--- APEX ---
+  Trustpilot: 4.5/5.0
+  Founded: 2021 (5 years old)
+  Payout Issues: frequent
+  Rule Changes: YES
+  Community Size: large
+  Known Issues:
+    1. Frequent payout denials reported by traders
+    2. Apex 4.0 made rules much stricter
+    3. Payout ladder caps limit withdrawals
+    4. Heavy influencer marketing overpromises
+    5. Accounts failed for minor rule violations
+  >> TRUST SCORE: 4/15
+
+--- TOPSTEP ---
+  Trustpilot: 4.2/5.0
+  Founded: 2012 (14 years old)
+  Payout Issues: rare
+  Rule Changes: YES
+  Community Size: large
+  Known Issues:
+    1. Strict scaling rules on funded
+    2. TopstepX transition had bumps
+  >> TRUST SCORE: 13/15
+
+--- TPT ---
+  Trustpilot: 4.5/5.0
+  Founded: 2020 (6 years old)
+  Payout Issues: rare
+  Rule Changes: No
+  Community Size: medium
+  Known Issues:
+    1. Intraday trailing is harsh — many fail on it
+    2. Activation fee added after launch
+    3. News blackout on funded restricts trading
+  >> TRUST SCORE: 14/15
+
+--- TRADEIFY ---
+  Trustpilot: 4.3/5.0
+  Founded: 2023 (3 years old)
+  Payout Issues: rare
+  Rule Changes: No
+  Community Size: growing
+  Known Issues:
+    1. Still building track record — only 3 years old
+    2. Smaller user base means less community validation
+  >> TRUST SCORE: 8/15
+
+--- ALPHA ---
+  Trustpilot: 4/5.0
+  Founded: 2023 (3 years old)
+  Payout Issues: some
+  Rule Changes: No
+  Community Size: small
+  Known Issues:
+    1. Slow support response times
+    2. Semi-auto only policy confuses traders
+    3. Small community — limited payout data
+  >> TRUST SCORE: 4/15
+
+--- LUCID ---
+  Trustpilot: 4.3/5.0
+  Founded: 2024 (2 years old)
+  Payout Issues: rare
+  Rule Changes: No
+  Community Size: small
+  Known Issues:
+    1. Very new — only 2 years old
+    2. Small user base — not enough payout data to fully trust
+    3. Long-term reliability unproven
+  >> TRUST SCORE: 5/15
+
+--- MFF ---
+  Trustpilot: 4.6/5.0
+  Founded: 2023 (3 years old)
+  Payout Issues: rare
+  Rule Changes: No
+  Community Size: medium
+  Known Issues:
+    1. Still relatively new — 3 years old
+    2. $5K payout cap on Core plan frustrates some
+  >> TRUST SCORE: 10/15
+
+--- BULENOX ---
+  Trustpilot: 4.2/5.0
+  Founded: 2022 (4 years old)
+  Payout Issues: some
+  Rule Changes: No
+  Community Size: medium
+  Known Issues:
+    1. Some payout delay reports
+    2. HFT ban enforcement strict
+    3. Support can be slow
+  >> TRUST SCORE: 9/15
+
+--- DAYTRADERS ---
+  Trustpilot: 4.4/5.0
+  Founded: 2024 (2 years old)
+  Payout Issues: rare
+  Rule Changes: No
+  Community Size: growing
+  Known Issues:
+    1. Very new — only 2 years old
+    2. Small user base — limited real-world payout history
+    3. Intraday trailing drawdown never locks
+  >> TRUST SCORE: 6/15
+
+--- FUNDEDNEXT ---
+  Trustpilot: 4.5/5.0
+  Founded: 2022 (4 years old)
+  Payout Issues: some
+  Rule Changes: No
+  Community Size: large
+  Known Issues:
+    1. Futures division is new — known mostly for forex
+    2. Bot/copy trading banned strictly
+    3. Some payout delays reported on futures side
+  >> TRUST SCORE: 10/15
+
+--- E2T ---
+  Trustpilot: 4/5.0
+  Founded: 2016 (10 years old)
+  Payout Issues: rare
+  Rule Changes: No
+  Community Size: medium
+  Known Issues:
+    1. Monthly fee while funded ($149/mo)
+    2. Max 2 funded accounts is very low
+  >> TRUST SCORE: 15/15
+
+--- ETF ---
+  Trustpilot: 4.3/5.0
+  Founded: 2022 (4 years old)
+  Payout Issues: some
+  Rule Changes: YES
+  Community Size: large
+  Known Issues:
+    1. $80/mo funded fee
+    2. Payout denial reports in community
+    3. Frequent rule/plan changes
+    4. Complex ATD requirements for payouts
+  >> TRUST SCORE: 6/15
+
+
+
+================================================================================
+SECTION 3: ALL ACCOUNTS — DATA + SCORES (53 accounts)
+================================================================================
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  APEX TRADER FUNDING (apex)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  FIRM-LEVEL RULES:
+    Consistency Rule: YES (50%)
+    Daily Loss Limit: No
+    Scaling Plan: No
+    News Restricted: No
+    Multi-Phase Rules: No
+    Min Trading Days: 0
+    No Overnight: YES
+    Drawdown Type: trailing_eod
+    DD Locks at Target: YES
+    DD Never Locks: No
+    Profit Split: 90%
+    First $X at 100%: $0
+    Payouts/Month: 2
+    Processing Days: 2
+    Daily Payouts: No
+    Buffer Zone: No
+    Monthly Recurring: No
+    All Fees Included: YES
+    Max Funded Accounts: 20
+    Max Account Size: $300,000
+
+  AUTOMATION:
+    Bots Banned: YES
+    Semi-Auto Only: No
+    Copy Restricted: No
+    No API/Webhook: No
+    News Blackout: No
+    Full Auto Allowed: No
+
+  PROMOS (Apr 2026):
+    Code: EJUGUHWG — 90% off eval + 50% off resets
+    Code: FFCLVVEL — 90% off all accounts + 1-Day Pass
+
+  ACCOUNTS:
+  ----------------------------------------------------------------------------
+
+  [25K] — $25,000
+    Eval Fee: $118
+    Total Entry Cost: $118
+    Drawdown: $1500 (6.0%) — trailing_eod
+    Profit Target: $1500 (6.0%)
+    First Payout: 8 trading days
+    Payout Cap: $1500
+
+    SCORES:
+      TR(Trust):     4/15
+      RS(Rules):     8/10
+      SV(Survive):   18/18
+      PS(PaySpeed):  9/12
+      PC(PayCeil):   6/9
+      AF(Algo):      6/10
+      BF(Beginner):  8/9
+      CE(CostEff):   12/12
+      SC(Scale):     5/5
+      COMPOSITE:     76/100
+
+  [50K EOD] — $50,000
+    Eval Fee: $207
+    Total Entry Cost: $207
+    Drawdown: $2500 (5.0%) — trailing_eod
+    Profit Target: $3000 (6.0%)
+    First Payout: 8 trading days
+    Payout Cap: $2000
+
+    SCORES:
+      TR(Trust):     4/15
+      RS(Rules):     8/10
+      SV(Survive):   18/18
+      PS(PaySpeed):  9/12
+      PC(PayCeil):   7/9
+      AF(Algo):      6/10
+      BF(Beginner):  8/9
+      CE(CostEff):   12/12
+      SC(Scale):     5/5
+      COMPOSITE:     77/100
+
+  [100K] — $100,000
+    Eval Fee: $357
+    Total Entry Cost: $357
+    Drawdown: $3000 (3.0%) — trailing_eod
+    Profit Target: $6000 (6.0%)
+    First Payout: 8 trading days
+    Payout Cap: $3000
+
+    SCORES:
+      TR(Trust):     4/15
+      RS(Rules):     8/10
+      SV(Survive):   14/18
+      PS(PaySpeed):  9/12
+      PC(PayCeil):   7/9
+      AF(Algo):      6/10
+      BF(Beginner):  7/9
+      CE(CostEff):   11/12
+      SC(Scale):     5/5
+      COMPOSITE:     71/100
+
+  [150K] — $150,000
+    Eval Fee: $799
+    Total Entry Cost: $799
+    Drawdown: $5000 (3.3%) — trailing_eod
+    Profit Target: $9000 (6.0%)
+    First Payout: 8 trading days
+    Payout Cap: $5000
+
+    SCORES:
+      TR(Trust):     4/15
+      RS(Rules):     8/10
+      SV(Survive):   16/18
+      PS(PaySpeed):  9/12
+      PC(PayCeil):   8/9
+      AF(Algo):      6/10
+      BF(Beginner):  8/9
+      CE(CostEff):   10/12
+      SC(Scale):     5/5
+      COMPOSITE:     74/100
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  TOPSTEP (topstep)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  FIRM-LEVEL RULES:
+    Consistency Rule: YES (50%)
+    Daily Loss Limit: YES
+    Scaling Plan: YES
+    News Restricted: No
+    Multi-Phase Rules: No
+    Min Trading Days: 2
+    No Overnight: YES
+    Drawdown Type: trailing_eod
+    DD Locks at Target: YES
+    DD Never Locks: No
+    Profit Split: 90%
+    First $X at 100%: $0
+    Payouts/Month: 4
+    Processing Days: 2
+    Daily Payouts: No
+    Buffer Zone: No
+    Monthly Recurring: No
+    All Fees Included: No
+    Max Funded Accounts: 5
+    Max Account Size: $150,000
+
+  AUTOMATION:
+    Bots Banned: No
+    Semi-Auto Only: No
+    Copy Restricted: No
+    No API/Webhook: No
+    News Blackout: No
+    Full Auto Allowed: YES
+
+  PROMOS (Apr 2026):
+    (no code) — 50K for $49/mo (70% off), 100K for $99/mo (69% off), 150K for $149/mo (60% off)
+    Code: DASH25 — 25% off any account
+
+  ACCOUNTS:
+  ----------------------------------------------------------------------------
+
+  [50K Standard] — $50,000
+    Eval Fee: $49
+    Monthly Fee: $49
+    Activation Fee: $149
+    Reset Fee: $49
+    Total Entry Cost: $198
+    Drawdown: $2000 (4.0%) — trailing_eod
+    Daily Loss Limit: $1000
+    Profit Target: $3000 (6.0%)
+    First Payout: 8 trading days
+    Payout Cap: $2000
+
+    SCORES:
+      TR(Trust):     13/15
+      RS(Rules):     5/10
+      SV(Survive):   14/18
+      PS(PaySpeed):  9/12
+      PC(PayCeil):   7/9
+      AF(Algo):      10/10
+      BF(Beginner):  7/9
+      CE(CostEff):   11/12
+      SC(Scale):     4/5
+      COMPOSITE:     80/100
+
+  [100K Standard] — $100,000
+    Eval Fee: $99
+    Monthly Fee: $99
+    Activation Fee: $149
+    Reset Fee: $99
+    Total Entry Cost: $248
+    Drawdown: $3000 (3.0%) — trailing_eod
+    Daily Loss Limit: $2000
+    Profit Target: $6000 (6.0%)
+    First Payout: 8 trading days
+    Payout Cap: $3000
+
+    SCORES:
+      TR(Trust):     13/15
+      RS(Rules):     5/10
+      SV(Survive):   12/18
+      PS(PaySpeed):  9/12
+      PC(PayCeil):   7/9
+      AF(Algo):      10/10
+      BF(Beginner):  5/9
+      CE(CostEff):   10/12
+      SC(Scale):     4/5
+      COMPOSITE:     75/100
+
+  [150K Standard] — $150,000
+    Eval Fee: $149
+    Monthly Fee: $149
+    Activation Fee: $149
+    Reset Fee: $149
+    Total Entry Cost: $298
+    Drawdown: $4500 (3.0%) — trailing_eod
+    Daily Loss Limit: $3000
+    Profit Target: $9000 (6.0%)
+    First Payout: 8 trading days
+    Payout Cap: $4500
+
+    SCORES:
+      TR(Trust):     13/15
+      RS(Rules):     5/10
+      SV(Survive):   12/18
+      PS(PaySpeed):  9/12
+      PC(PayCeil):   8/9
+      AF(Algo):      10/10
+      BF(Beginner):  4/9
+      CE(CostEff):   9/12
+      SC(Scale):     4/5
+      COMPOSITE:     74/100
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  TAKE PROFIT TRADER (tpt)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  FIRM-LEVEL RULES:
+    Consistency Rule: No
+    Daily Loss Limit: No
+    Scaling Plan: No
+    News Restricted: YES
+    Multi-Phase Rules: No
+    Min Trading Days: 5
+    No Overnight: YES
+    Drawdown Type: trailing_intraday
+    DD Locks at Target: YES
+    DD Never Locks: No
+    Profit Split: 80%
+    First $X at 100%: $0
+    Payouts/Month: 4
+    Processing Days: 1
+    Daily Payouts: YES
+    Buffer Zone: YES
+    Monthly Recurring: No
+    All Fees Included: No
+    Max Funded Accounts: 5
+    Max Account Size: $150,000
+
+  AUTOMATION:
+    Bots Banned: YES
+    Semi-Auto Only: No
+    Copy Restricted: No
+    No API/Webhook: YES
+    News Blackout: YES
+    Full Auto Allowed: No
+
+  PROMOS (Apr 2026):
+    Code: GOOD — 40% off eval fee — for life
+    Code: NOFEE40 — 40% off + no activation fee
+
+  ACCOUNTS:
+  ----------------------------------------------------------------------------
+
+  [25K PRO] — $25,000
+    Eval Fee: $150
+    Monthly Fee: $150
+    Activation Fee: $130
+    Reset Fee: $100
+    Total Entry Cost: $280
+    Drawdown: $1500 (6.0%) — trailing_intraday
+    Profit Target: $1500 (6.0%)
+    Buffer Zone: $1500
+    First Payout: 10 trading days
+    Payout Cap: UNCAPPED
+
+    SCORES:
+      TR(Trust):     14/15
+      RS(Rules):     8/10
+      SV(Survive):   16/18
+      PS(PaySpeed):  8/12
+      PC(PayCeil):   7/9
+      AF(Algo):      3/10
+      BF(Beginner):  5/9
+      CE(CostEff):   9/12
+      SC(Scale):     4/5
+      COMPOSITE:     74/100
+
+  [50K PRO] — $50,000
+    Eval Fee: $170
+    Monthly Fee: $170
+    Activation Fee: $130
+    Reset Fee: $100
+    Total Entry Cost: $300
+    Drawdown: $2000 (4.0%) — trailing_intraday
+    Profit Target: $3000 (6.0%)
+    Buffer Zone: $2000
+    First Payout: 10 trading days
+    Payout Cap: UNCAPPED
+
+    SCORES:
+      TR(Trust):     14/15
+      RS(Rules):     8/10
+      SV(Survive):   15/18
+      PS(PaySpeed):  8/12
+      PC(PayCeil):   7/9
+      AF(Algo):      3/10
+      BF(Beginner):  4/9
+      CE(CostEff):   9/12
+      SC(Scale):     4/5
+      COMPOSITE:     72/100
+
+  [75K PRO] — $75,000
+    Eval Fee: $245
+    Monthly Fee: $245
+    Activation Fee: $130
+    Reset Fee: $100
+    Total Entry Cost: $375
+    Drawdown: $3000 (4.0%) — trailing_intraday
+    Profit Target: $4500 (6.0%)
+    Buffer Zone: $3000
+    First Payout: 10 trading days
+    Payout Cap: UNCAPPED
+
+    SCORES:
+      TR(Trust):     14/15
+      RS(Rules):     8/10
+      SV(Survive):   15/18
+      PS(PaySpeed):  8/12
+      PC(PayCeil):   7/9
+      AF(Algo):      3/10
+      BF(Beginner):  4/9
+      CE(CostEff):   7/12
+      SC(Scale):     4/5
+      COMPOSITE:     70/100
+
+  [100K PRO] — $100,000
+    Eval Fee: $330
+    Monthly Fee: $330
+    Activation Fee: $130
+    Reset Fee: $100
+    Total Entry Cost: $460
+    Drawdown: $4000 (4.0%) — trailing_intraday
+    Profit Target: $6000 (6.0%)
+    Buffer Zone: $4000
+    First Payout: 10 trading days
+    Payout Cap: UNCAPPED
+
+    SCORES:
+      TR(Trust):     14/15
+      RS(Rules):     8/10
+      SV(Survive):   15/18
+      PS(PaySpeed):  8/12
+      PC(PayCeil):   7/9
+      AF(Algo):      3/10
+      BF(Beginner):  4/9
+      CE(CostEff):   6/12
+      SC(Scale):     4/5
+      COMPOSITE:     69/100
+
+  [150K PRO] — $150,000
+    Eval Fee: $360
+    Monthly Fee: $360
+    Activation Fee: $130
+    Reset Fee: $100
+    Total Entry Cost: $490
+    Drawdown: $4500 (3.0%) — trailing_intraday
+    Profit Target: $9000 (6.0%)
+    Buffer Zone: $4500
+    First Payout: 10 trading days
+    Payout Cap: UNCAPPED
+
+    SCORES:
+      TR(Trust):     14/15
+      RS(Rules):     8/10
+      SV(Survive):   12/18
+      PS(PaySpeed):  8/12
+      PC(PayCeil):   7/9
+      AF(Algo):      3/10
+      BF(Beginner):  3/9
+      CE(CostEff):   6/12
+      SC(Scale):     4/5
+      COMPOSITE:     65/100
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  TRADEIFY (tradeify)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  FIRM-LEVEL RULES:
+    Consistency Rule: YES (35%)
+    Daily Loss Limit: YES
+    Scaling Plan: YES
+    News Restricted: No
+    Multi-Phase Rules: No
+    Min Trading Days: 1
+    No Overnight: No
+    Drawdown Type: trailing_eod
+    DD Locks at Target: YES
+    DD Never Locks: No
+    Profit Split: 90%
+    First $X at 100%: $15000
+    Payouts/Month: 3
+    Processing Days: 1
+    Daily Payouts: No
+    Buffer Zone: No
+    Monthly Recurring: No
+    All Fees Included: YES
+    Max Funded Accounts: 5
+    Max Account Size: $150,000
+
+  AUTOMATION:
+    Bots Banned: No
+    Semi-Auto Only: No
+    Copy Restricted: No
+    No API/Webhook: No
+    News Blackout: No
+    Full Auto Allowed: No
+
+  PROMOS (Apr 2026):
+    Code: LUMI — 30% off all futures accounts
+    Code: PIP — 30% off + 40% off 150K challenge
+
+  ACCOUNTS:
+  ----------------------------------------------------------------------------
+
+  [25K Growth] — $25,000
+    Eval Fee: $99
+    Monthly Fee: $99
+    Reset Fee: $60
+    Total Entry Cost: $99
+    Drawdown: $1000 (4.0%) — trailing_eod
+    Daily Loss Limit: $600
+    Profit Target: $1500 (6.0%)
+    First Payout: 12 trading days
+    Payout Cap: $1000
+
+    SCORES:
+      TR(Trust):     8/15
+      RS(Rules):     6/10
+      SV(Survive):   15/18
+      PS(PaySpeed):  9/12
+      PC(PayCeil):   8/9
+      AF(Algo):      10/10
+      BF(Beginner):  8/9
+      CE(CostEff):   12/12
+      SC(Scale):     4/5
+      COMPOSITE:     80/100
+
+  [50K Growth] — $50,000
+    Eval Fee: $139
+    Monthly Fee: $139
+    Reset Fee: $85
+    Total Entry Cost: $139
+    Drawdown: $2000 (4.0%) — trailing_eod
+    Daily Loss Limit: $1250
+    Profit Target: $3000 (6.0%)
+    First Payout: 12 trading days
+    Payout Cap: $1500
+
+    SCORES:
+      TR(Trust):     8/15
+      RS(Rules):     6/10
+      SV(Survive):   15/18
+      PS(PaySpeed):  9/12
+      PC(PayCeil):   8/9
+      AF(Algo):      10/10
+      BF(Beginner):  7/9
+      CE(CostEff):   12/12
+      SC(Scale):     4/5
+      COMPOSITE:     79/100
+
+  [100K Growth] — $100,000
+    Eval Fee: $249
+    Monthly Fee: $249
+    Reset Fee: $169
+    Total Entry Cost: $249
+    Drawdown: $3500 (3.5%) — trailing_eod
+    Daily Loss Limit: $2500
+    Profit Target: $6000 (6.0%)
+    First Payout: 12 trading days
+    Payout Cap: $2500
+
+    SCORES:
+      TR(Trust):     8/15
+      RS(Rules):     6/10
+      SV(Survive):   14/18
+      PS(PaySpeed):  9/12
+      PC(PayCeil):   9/9
+      AF(Algo):      10/10
+      BF(Beginner):  6/9
+      CE(CostEff):   9/12
+      SC(Scale):     4/5
+      COMPOSITE:     75/100
+
+  [150K Growth] — $150,000
+    Eval Fee: $359
+    Monthly Fee: $359
+    Reset Fee: $189
+    Total Entry Cost: $359
+    Drawdown: $5000 (3.3%) — trailing_eod
+    Daily Loss Limit: $3750
+    Profit Target: $9000 (6.0%)
+    First Payout: 12 trading days
+    Payout Cap: $3500
+
+    SCORES:
+      TR(Trust):     8/15
+      RS(Rules):     6/10
+      SV(Survive):   14/18
+      PS(PaySpeed):  9/12
+      PC(PayCeil):   9/9
+      AF(Algo):      10/10
+      BF(Beginner):  6/9
+      CE(CostEff):   8/12
+      SC(Scale):     4/5
+      COMPOSITE:     74/100
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ALPHA FUTURES (alpha)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  FIRM-LEVEL RULES:
+    Consistency Rule: YES (40%)
+    Daily Loss Limit: YES
+    Scaling Plan: No
+    News Restricted: YES
+    Multi-Phase Rules: No
+    Min Trading Days: 1
+    No Overnight: YES
+    Drawdown Type: trailing_eod
+    DD Locks at Target: YES
+    DD Never Locks: No
+    Profit Split: 90%
+    First $X at 100%: $0
+    Payouts/Month: 4
+    Processing Days: 2
+    Daily Payouts: No
+    Buffer Zone: No
+    Monthly Recurring: No
+    All Fees Included: No
+    Max Funded Accounts: 5
+    Max Account Size: $100,000
+
+  AUTOMATION:
+    Bots Banned: YES
+    Semi-Auto Only: YES
+    Copy Restricted: No
+    No API/Webhook: YES
+    News Blackout: YES
+    Full Auto Allowed: No
+
+  PROMOS (Apr 2026):
+    Code: IRD50 — 50% off any evaluation
+    Code: INVEST — 15% off any Alpha Futures challenge
+
+  ACCOUNTS:
+  ----------------------------------------------------------------------------
+
+  [25K Zero] — $25,000
+    Eval Fee: $79
+    Monthly Fee: $79
+    Reset Fee: $69
+    Total Entry Cost: $79
+    Drawdown: $1000 (4.0%) — trailing_eod
+    Daily Loss Limit: $500
+    Profit Target: $1500 (6.0%)
+    First Payout: 7 trading days
+    Payout Cap: $1000
+
+    SCORES:
+      TR(Trust):     4/15
+      RS(Rules):     6/10
+      SV(Survive):   14/18
+      PS(PaySpeed):  10/12
+      PC(PayCeil):   6/9
+      AF(Algo):      1/10
+      BF(Beginner):  8/9
+      CE(CostEff):   12/12
+      SC(Scale):     3/5
+      COMPOSITE:     64/100
+
+  [50K Zero] — $50,000
+    Eval Fee: $119
+    Monthly Fee: $119
+    Reset Fee: $109
+    Total Entry Cost: $119
+    Drawdown: $2000 (4.0%) — trailing_eod
+    Daily Loss Limit: $1000
+    Profit Target: $3000 (6.0%)
+    First Payout: 7 trading days
+    Payout Cap: $1500
+
+    SCORES:
+      TR(Trust):     4/15
+      RS(Rules):     6/10
+      SV(Survive):   14/18
+      PS(PaySpeed):  10/12
+      PC(PayCeil):   6/9
+      AF(Algo):      1/10
+      BF(Beginner):  7/9
+      CE(CostEff):   10/12
+      SC(Scale):     3/5
+      COMPOSITE:     61/100
+
+  [50K Standard] — $50,000
+    Eval Fee: $79
+    Monthly Fee: $79
+    Activation Fee: $149
+    Reset Fee: $59
+    Total Entry Cost: $228
+    Drawdown: $2000 (4.0%) — trailing_eod
+    Daily Loss Limit: $1000
+    Profit Target: $3000 (6.0%)
+    First Payout: 14 trading days
+    Payout Cap: $15000
+
+    SCORES:
+      TR(Trust):     4/15
+      RS(Rules):     4/10
+      SV(Survive):   14/18
+      PS(PaySpeed):  7/12
+      PC(PayCeil):   8/9
+      AF(Algo):      1/10
+      BF(Beginner):  7/9
+      CE(CostEff):   10/12
+      SC(Scale):     3/5
+      COMPOSITE:     58/100
+
+  [100K Standard] — $100,000
+    Eval Fee: $159
+    Monthly Fee: $159
+    Activation Fee: $149
+    Reset Fee: $129
+    Total Entry Cost: $308
+    Drawdown: $4000 (4.0%) — trailing_eod
+    Daily Loss Limit: $2000
+    Profit Target: $6000 (6.0%)
+    First Payout: 14 trading days
+    Payout Cap: $15000
+
+    SCORES:
+      TR(Trust):     4/15
+      RS(Rules):     4/10
+      SV(Survive):   14/18
+      PS(PaySpeed):  7/12
+      PC(PayCeil):   8/9
+      AF(Algo):      1/10
+      BF(Beginner):  4/9
+      CE(CostEff):   8/12
+      SC(Scale):     3/5
+      COMPOSITE:     53/100
+
+  [50K Advanced] — $50,000
+    Eval Fee: $139
+    Monthly Fee: $139
+    Activation Fee: $149
+    Reset Fee: $139
+    Total Entry Cost: $288
+    Drawdown: $1750 (3.5%) — trailing_eod
+    Profit Target: $4000 (8.0%)
+    First Payout: 7 trading days
+    Payout Cap: $15000
+
+    SCORES:
+      TR(Trust):     4/15
+      RS(Rules):     9/10
+      SV(Survive):   15/18
+      PS(PaySpeed):  9/12
+      PC(PayCeil):   9/9
+      AF(Algo):      2/10
+      BF(Beginner):  4/9
+      CE(CostEff):   9/12
+      SC(Scale):     3/5
+      COMPOSITE:     64/100
+
+  [150K Advanced] — $150,000
+    Eval Fee: $419
+    Monthly Fee: $419
+    Activation Fee: $149
+    Reset Fee: $419
+    Total Entry Cost: $568
+    Drawdown: $5250 (3.5%) — trailing_eod
+    Profit Target: $12000 (8.0%)
+    First Payout: 7 trading days
+    Payout Cap: $15000
+
+    SCORES:
+      TR(Trust):     4/15
+      RS(Rules):     9/10
+      SV(Survive):   15/18
+      PS(PaySpeed):  9/12
+      PC(PayCeil):   9/9
+      AF(Algo):      2/10
+      BF(Beginner):  3/9
+      CE(CostEff):   5/12
+      SC(Scale):     3/5
+      COMPOSITE:     59/100
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  LUCID TRADING (lucid)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  FIRM-LEVEL RULES:
+    Consistency Rule: No
+    Daily Loss Limit: No
+    Scaling Plan: YES
+    News Restricted: No
+    Multi-Phase Rules: No
+    Min Trading Days: 2
+    No Overnight: YES
+    Drawdown Type: trailing_eod
+    DD Locks at Target: YES
+    DD Never Locks: No
+    Profit Split: 90%
+    First $X at 100%: $0
+    Payouts/Month: 4
+    Processing Days: 0
+    Daily Payouts: No
+    Buffer Zone: No
+    Monthly Recurring: No
+    All Fees Included: No
+    Max Funded Accounts: 5
+    Max Account Size: $150,000
+
+  AUTOMATION:
+    Bots Banned: No
+    Semi-Auto Only: No
+    Copy Restricted: No
+    No API/Webhook: No
+    News Blackout: No
+    Full Auto Allowed: No
+
+  PROMOS (Apr 2026):
+    Code: LUMI — 50% off first 2 challenges
+    Code: VIBES — Up to 35% off year-round
+
+  ACCOUNTS:
+  ----------------------------------------------------------------------------
+
+  [25K Flex] — $25,000
+    Eval Fee: $100
+    Reset Fee: $33
+    Total Entry Cost: $100
+    Drawdown: $1000 (4.0%) — trailing_eod
+    Profit Target: $1250 (5.0%)
+    First Payout: 7 trading days
+    Payout Cap: $1000
+
+    SCORES:
+      TR(Trust):     5/15
+      RS(Rules):     8/10
+      SV(Survive):   17/18
+      PS(PaySpeed):  10/12
+      PC(PayCeil):   6/9
+      AF(Algo):      10/10
+      BF(Beginner):  8/9
+      CE(CostEff):   11/12
+      SC(Scale):     4/5
+      COMPOSITE:     79/100
+
+  [50K Flex] — $50,000
+    Eval Fee: $135
+    Reset Fee: $45
+    Total Entry Cost: $135
+    Drawdown: $2000 (4.0%) — trailing_eod
+    Profit Target: $3000 (6.0%)
+    First Payout: 7 trading days
+    Payout Cap: $2000
+
+    SCORES:
+      TR(Trust):     5/15
+      RS(Rules):     8/10
+      SV(Survive):   17/18
+      PS(PaySpeed):  10/12
+      PC(PayCeil):   7/9
+      AF(Algo):      10/10
+      BF(Beginner):  8/9
+      CE(CostEff):   11/12
+      SC(Scale):     4/5
+      COMPOSITE:     80/100
+
+  [100K Flex] — $100,000
+    Eval Fee: $225
+    Reset Fee: $70
+    Total Entry Cost: $225
+    Drawdown: $3000 (3.0%) — trailing_eod
+    Profit Target: $6000 (6.0%)
+    First Payout: 7 trading days
+    Payout Cap: $2500
+
+    SCORES:
+      TR(Trust):     5/15
+      RS(Rules):     8/10
+      SV(Survive):   14/18
+      PS(PaySpeed):  10/12
+      PC(PayCeil):   7/9
+      AF(Algo):      10/10
+      BF(Beginner):  6/9
+      CE(CostEff):   10/12
+      SC(Scale):     4/5
+      COMPOSITE:     74/100
+
+  [150K Flex] — $150,000
+    Eval Fee: $368
+    Reset Fee: $91
+    Total Entry Cost: $368
+    Drawdown: $4500 (3.0%) — trailing_eod
+    Profit Target: $9000 (6.0%)
+    First Payout: 7 trading days
+    Payout Cap: $3000
+
+    SCORES:
+      TR(Trust):     5/15
+      RS(Rules):     8/10
+      SV(Survive):   14/18
+      PS(PaySpeed):  10/12
+      PC(PayCeil):   7/9
+      AF(Algo):      10/10
+      BF(Beginner):  6/9
+      CE(CostEff):   9/12
+      SC(Scale):     4/5
+      COMPOSITE:     73/100
+
+  [50K Pro] — $50,000
+    Eval Fee: $160
+    Reset Fee: $45
+    Total Entry Cost: $160
+    Drawdown: $2000 (4.0%) — trailing_eod
+    Daily Loss Limit: $1200
+    Profit Target: $3000 (6.0%)
+    First Payout: 5 trading days
+    Payout Cap: $1500
+
+    SCORES:
+      TR(Trust):     5/15
+      RS(Rules):     5/10
+      SV(Survive):   15/18
+      PS(PaySpeed):  12/12
+      PC(PayCeil):   6/9
+      AF(Algo):      10/10
+      BF(Beginner):  9/9
+      CE(CostEff):   11/12
+      SC(Scale):     4/5
+      COMPOSITE:     77/100
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  MY FUNDED FUTURES (mff)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  FIRM-LEVEL RULES:
+    Consistency Rule: YES (40%)
+    Daily Loss Limit: No
+    Scaling Plan: YES
+    News Restricted: No
+    Multi-Phase Rules: No
+    Min Trading Days: 2
+    No Overnight: YES
+    Drawdown Type: trailing_eod
+    DD Locks at Target: YES
+    DD Never Locks: No
+    Profit Split: 90%
+    First $X at 100%: $10000
+    Payouts/Month: 4
+    Processing Days: 1
+    Daily Payouts: No
+    Buffer Zone: No
+    Monthly Recurring: No
+    All Fees Included: No
+    Max Funded Accounts: 3
+    Max Account Size: $150,000
+
+  AUTOMATION:
+    Bots Banned: No
+    Semi-Auto Only: No
+    Copy Restricted: No
+    No API/Webhook: No
+    News Blackout: No
+    Full Auto Allowed: No
+
+  PROMOS (Apr 2026):
+    Code: MFFU — 25% off any evaluation
+    Code: BEST30 — 30% off all plans
+
+  ACCOUNTS:
+  ----------------------------------------------------------------------------
+
+  [50K Core] — $50,000
+    Eval Fee: $77
+    Total Entry Cost: $77
+    Drawdown: $2000 (4.0%) — trailing_eod
+    Profit Target: $3000 (6.0%)
+    First Payout: 7 trading days
+    Payout Cap: $5000
+
+    SCORES:
+      TR(Trust):     10/15
+      RS(Rules):     7/10
+      SV(Survive):   17/18
+      PS(PaySpeed):  10/12
+      PC(PayCeil):   9/9
+      AF(Algo):      10/10
+      BF(Beginner):  7/9
+      CE(CostEff):   12/12
+      SC(Scale):     3/5
+      COMPOSITE:     85/100
+
+  [100K Core] — $100,000
+    Eval Fee: $137
+    Total Entry Cost: $137
+    Drawdown: $3000 (3.0%) — trailing_eod
+    Profit Target: $6000 (6.0%)
+    First Payout: 7 trading days
+    Payout Cap: $5000
+
+    SCORES:
+      TR(Trust):     10/15
+      RS(Rules):     7/10
+      SV(Survive):   14/18
+      PS(PaySpeed):  10/12
+      PC(PayCeil):   9/9
+      AF(Algo):      10/10
+      BF(Beginner):  6/9
+      CE(CostEff):   11/12
+      SC(Scale):     3/5
+      COMPOSITE:     80/100
+
+  [150K Core] — $150,000
+    Eval Fee: $197
+    Total Entry Cost: $197
+    Drawdown: $4500 (3.0%) — trailing_eod
+    Profit Target: $9000 (6.0%)
+    First Payout: 7 trading days
+    Payout Cap: $5000
+
+    SCORES:
+      TR(Trust):     10/15
+      RS(Rules):     7/10
+      SV(Survive):   14/18
+      PS(PaySpeed):  10/12
+      PC(PayCeil):   9/9
+      AF(Algo):      10/10
+      BF(Beginner):  6/9
+      CE(CostEff):   11/12
+      SC(Scale):     3/5
+      COMPOSITE:     80/100
+
+  [50K Pro] — $50,000
+    Eval Fee: $229
+    Total Entry Cost: $229
+    Drawdown: $2000 (4.0%) — trailing_eod
+    Profit Target: $3000 (6.0%)
+    First Payout: 14 trading days
+    Payout Cap: UNCAPPED
+
+    SCORES:
+      TR(Trust):     10/15
+      RS(Rules):     9/10
+      SV(Survive):   17/18
+      PS(PaySpeed):  8/12
+      PC(PayCeil):   9/9
+      AF(Algo):      10/10
+      BF(Beginner):  6/9
+      CE(CostEff):   10/12
+      SC(Scale):     3/5
+      COMPOSITE:     82/100
+
+  [100K Pro] — $100,000
+    Eval Fee: $229
+    Total Entry Cost: $229
+    Drawdown: $3000 (3.0%) — trailing_eod
+    Profit Target: $6000 (6.0%)
+    First Payout: 14 trading days
+    Payout Cap: UNCAPPED
+
+    SCORES:
+      TR(Trust):     10/15
+      RS(Rules):     9/10
+      SV(Survive):   14/18
+      PS(PaySpeed):  8/12
+      PC(PayCeil):   9/9
+      AF(Algo):      10/10
+      BF(Beginner):  5/9
+      CE(CostEff):   10/12
+      SC(Scale):     3/5
+      COMPOSITE:     78/100
+
+  [150K Pro] — $150,000
+    Eval Fee: $350
+    Total Entry Cost: $350
+    Drawdown: $4500 (3.0%) — trailing_eod
+    Profit Target: $9000 (6.0%)
+    First Payout: 14 trading days
+    Payout Cap: UNCAPPED
+
+    SCORES:
+      TR(Trust):     10/15
+      RS(Rules):     9/10
+      SV(Survive):   14/18
+      PS(PaySpeed):  8/12
+      PC(PayCeil):   9/9
+      AF(Algo):      10/10
+      BF(Beginner):  5/9
+      CE(CostEff):   9/12
+      SC(Scale):     3/5
+      COMPOSITE:     77/100
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  BULENOX (bulenox)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  FIRM-LEVEL RULES:
+    Consistency Rule: YES (40%)
+    Daily Loss Limit: YES
+    Scaling Plan: No
+    News Restricted: No
+    Multi-Phase Rules: No
+    Min Trading Days: 0
+    No Overnight: YES
+    Drawdown Type: trailing_eod
+    DD Locks at Target: YES
+    DD Never Locks: No
+    Profit Split: 90%
+    First $X at 100%: $10000
+    Payouts/Month: 4
+    Processing Days: 1
+    Daily Payouts: No
+    Buffer Zone: No
+    Monthly Recurring: No
+    All Fees Included: No
+    Max Funded Accounts: 11
+    Max Account Size: $250,000
+
+  AUTOMATION:
+    Bots Banned: YES
+    Semi-Auto Only: No
+    Copy Restricted: No
+    No API/Webhook: No
+    News Blackout: No
+    Full Auto Allowed: No
+
+  PROMOS (Apr 2026):
+    (no code) — Up to 45% off — flash sale rotates weekly
+
+  ACCOUNTS:
+  ----------------------------------------------------------------------------
+
+  [25K Master] — $25,000
+    Eval Fee: $145
+    Reset Fee: $87
+    Total Entry Cost: $145
+    Drawdown: $1000 (4.0%) — trailing_eod
+    Daily Loss Limit: $500
+    Profit Target: $1500 (6.0%)
+    First Payout: 7 trading days
+    Payout Cap: $2500
+
+    SCORES:
+      TR(Trust):     9/15
+      RS(Rules):     7/10
+      SV(Survive):   14/18
+      PS(PaySpeed):  10/12
+      PC(PayCeil):   9/9
+      AF(Algo):      6/10
+      BF(Beginner):  8/9
+      CE(CostEff):   11/12
+      SC(Scale):     5/5
+      COMPOSITE:     79/100
+
+  [50K Master] — $50,000
+    Eval Fee: $175
+    Reset Fee: $105
+    Total Entry Cost: $175
+    Drawdown: $2000 (4.0%) — trailing_eod
+    Daily Loss Limit: $1000
+    Profit Target: $3000 (6.0%)
+    First Payout: 7 trading days
+    Payout Cap: $5000
+
+    SCORES:
+      TR(Trust):     9/15
+      RS(Rules):     7/10
+      SV(Survive):   14/18
+      PS(PaySpeed):  10/12
+      PC(PayCeil):   9/9
+      AF(Algo):      6/10
+      BF(Beginner):  8/9
+      CE(CostEff):   11/12
+      SC(Scale):     5/5
+      COMPOSITE:     79/100
+
+  [100K Master] — $100,000
+    Eval Fee: $255
+    Reset Fee: $153
+    Total Entry Cost: $255
+    Drawdown: $3000 (3.0%) — trailing_eod
+    Daily Loss Limit: $2000
+    Profit Target: $6000 (6.0%)
+    First Payout: 7 trading days
+    Payout Cap: $5000
+
+    SCORES:
+      TR(Trust):     9/15
+      RS(Rules):     7/10
+      SV(Survive):   12/18
+      PS(PaySpeed):  10/12
+      PC(PayCeil):   9/9
+      AF(Algo):      6/10
+      BF(Beginner):  7/9
+      CE(CostEff):   9/12
+      SC(Scale):     5/5
+      COMPOSITE:     74/100
+
+  [150K Master] — $150,000
+    Eval Fee: $355
+    Reset Fee: $213
+    Total Entry Cost: $355
+    Drawdown: $4500 (3.0%) — trailing_eod
+    Daily Loss Limit: $2500
+    Profit Target: $9000 (6.0%)
+    First Payout: 7 trading days
+    Payout Cap: $5000
+
+    SCORES:
+      TR(Trust):     9/15
+      RS(Rules):     7/10
+      SV(Survive):   12/18
+      PS(PaySpeed):  10/12
+      PC(PayCeil):   9/9
+      AF(Algo):      6/10
+      BF(Beginner):  7/9
+      CE(CostEff):   8/12
+      SC(Scale):     5/5
+      COMPOSITE:     73/100
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  DAYTRADERS (daytraders)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  FIRM-LEVEL RULES:
+    Consistency Rule: YES (50%)
+    Daily Loss Limit: No
+    Scaling Plan: No
+    News Restricted: No
+    Multi-Phase Rules: No
+    Min Trading Days: 4
+    No Overnight: YES
+    Drawdown Type: trailing_intraday
+    DD Locks at Target: No
+    DD Never Locks: No
+    Profit Split: 100%
+    First $X at 100%: $0
+    Payouts/Month: 4
+    Processing Days: 0
+    Daily Payouts: YES
+    Buffer Zone: No
+    Monthly Recurring: No
+    All Fees Included: No
+    Max Funded Accounts: 15
+    Max Account Size: $300,000
+
+  AUTOMATION:
+    Bots Banned: No
+    Semi-Auto Only: No
+    Copy Restricted: No
+    No API/Webhook: No
+    News Blackout: No
+    Full Auto Allowed: No
+
+  PROMOS (Apr 2026):
+    (no code) — 30% off first month eval fee
+
+  ACCOUNTS:
+  ----------------------------------------------------------------------------
+
+  [25K Trail] — $25,000
+    Eval Fee: $22
+    Monthly Fee: $22
+    Activation Fee: $130
+    Reset Fee: $22
+    Total Entry Cost: $152
+    Drawdown: $1000 (4.0%) — trailing_intraday
+    Profit Target: $1500 (6.0%)
+    First Payout: 7 trading days
+    Payout Cap: UNCAPPED
+
+    SCORES:
+      TR(Trust):     6/15
+      RS(Rules):     8/10
+      SV(Survive):   13/18
+      PS(PaySpeed):  10/12
+      PC(PayCeil):   9/9
+      AF(Algo):      10/10
+      BF(Beginner):  7/9
+      CE(CostEff):   11/12
+      SC(Scale):     5/5
+      COMPOSITE:     79/100
+
+  [50K Trail] — $50,000
+    Eval Fee: $38
+    Monthly Fee: $38
+    Activation Fee: $130
+    Reset Fee: $38
+    Total Entry Cost: $168
+    Drawdown: $2000 (4.0%) — trailing_intraday
+    Profit Target: $3000 (6.0%)
+    First Payout: 7 trading days
+    Payout Cap: UNCAPPED
+
+    SCORES:
+      TR(Trust):     6/15
+      RS(Rules):     8/10
+      SV(Survive):   13/18
+      PS(PaySpeed):  10/12
+      PC(PayCeil):   9/9
+      AF(Algo):      10/10
+      BF(Beginner):  7/9
+      CE(CostEff):   11/12
+      SC(Scale):     5/5
+      COMPOSITE:     79/100
+
+  [100K Trail] — $100,000
+    Eval Fee: $55
+    Monthly Fee: $55
+    Activation Fee: $130
+    Reset Fee: $55
+    Total Entry Cost: $185
+    Drawdown: $3000 (3.0%) — trailing_intraday
+    Profit Target: $6000 (6.0%)
+    First Payout: 7 trading days
+    Payout Cap: UNCAPPED
+
+    SCORES:
+      TR(Trust):     6/15
+      RS(Rules):     8/10
+      SV(Survive):   10/18
+      PS(PaySpeed):  10/12
+      PC(PayCeil):   9/9
+      AF(Algo):      10/10
+      BF(Beginner):  6/9
+      CE(CostEff):   11/12
+      SC(Scale):     5/5
+      COMPOSITE:     75/100
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  FUNDEDNEXT FUTURES (fundednext)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  FIRM-LEVEL RULES:
+    Consistency Rule: No
+    Daily Loss Limit: No
+    Scaling Plan: No
+    News Restricted: No
+    Multi-Phase Rules: No
+    Min Trading Days: 2
+    No Overnight: YES
+    Drawdown Type: trailing_eod
+    DD Locks at Target: YES
+    DD Never Locks: No
+    Profit Split: 90%
+    First $X at 100%: $10000
+    Payouts/Month: 4
+    Processing Days: 0
+    Daily Payouts: No
+    Buffer Zone: No
+    Monthly Recurring: No
+    All Fees Included: YES
+    Max Funded Accounts: 5
+    Max Account Size: $100,000
+
+  AUTOMATION:
+    Bots Banned: YES
+    Semi-Auto Only: No
+    Copy Restricted: YES
+    No API/Webhook: YES
+    News Blackout: No
+    Full Auto Allowed: No
+
+  PROMOS (Apr 2026):
+    Code: LUMI — 30% off futures challenges
+
+  ACCOUNTS:
+  ----------------------------------------------------------------------------
+
+  [25K Rapid] — $25,000
+    Eval Fee: $79
+    Total Entry Cost: $79
+    Drawdown: $1000 (4.0%) — trailing_eod
+    Profit Target: $1500 (6.0%)
+    First Payout: 7 trading days
+    Payout Cap: $2500
+
+    SCORES:
+      TR(Trust):     10/15
+      RS(Rules):     9/10
+      SV(Survive):   17/18
+      PS(PaySpeed):  10/12
+      PC(PayCeil):   9/9
+      AF(Algo):      2/10
+      BF(Beginner):  7/9
+      CE(CostEff):   12/12
+      SC(Scale):     2/5
+      COMPOSITE:     78/100
+
+  [50K Rapid] — $50,000
+    Eval Fee: $129
+    Total Entry Cost: $129
+    Drawdown: $2000 (4.0%) — trailing_eod
+    Profit Target: $3000 (6.0%)
+    First Payout: 7 trading days
+    Payout Cap: $5000
+
+    SCORES:
+      TR(Trust):     10/15
+      RS(Rules):     9/10
+      SV(Survive):   17/18
+      PS(PaySpeed):  10/12
+      PC(PayCeil):   9/9
+      AF(Algo):      2/10
+      BF(Beginner):  7/9
+      CE(CostEff):   12/12
+      SC(Scale):     2/5
+      COMPOSITE:     78/100
+
+  [100K Rapid] — $100,000
+    Eval Fee: $279
+    Total Entry Cost: $279
+    Drawdown: $2500 (2.5%) — trailing_eod
+    Profit Target: $5000 (5.0%)
+    First Payout: 7 trading days
+    Payout Cap: $5000
+
+    SCORES:
+      TR(Trust):     10/15
+      RS(Rules):     9/10
+      SV(Survive):   14/18
+      PS(PaySpeed):  10/12
+      PC(PayCeil):   9/9
+      AF(Algo):      2/10
+      BF(Beginner):  6/9
+      CE(CostEff):   12/12
+      SC(Scale):     2/5
+      COMPOSITE:     74/100
+
+  [50K Legacy] — $50,000
+    Eval Fee: $129
+    Total Entry Cost: $129
+    Drawdown: $2000 (4.0%) — trailing_eod
+    Daily Loss Limit: $1000
+    Profit Target: $2500 (5.0%)
+    First Payout: 7 trading days
+    Payout Cap: $5000
+
+    SCORES:
+      TR(Trust):     10/15
+      RS(Rules):     7/10
+      SV(Survive):   14/18
+      PS(PaySpeed):  10/12
+      PC(PayCeil):   9/9
+      AF(Algo):      2/10
+      BF(Beginner):  7/9
+      CE(CostEff):   12/12
+      SC(Scale):     2/5
+      COMPOSITE:     73/100
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  EARN2TRADE (e2t)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  FIRM-LEVEL RULES:
+    Consistency Rule: YES (50%)
+    Daily Loss Limit: YES
+    Scaling Plan: YES
+    News Restricted: No
+    Multi-Phase Rules: YES
+    Min Trading Days: 10
+    No Overnight: YES
+    Drawdown Type: trailing_eod
+    DD Locks at Target: YES
+    DD Never Locks: No
+    Profit Split: 80%
+    First $X at 100%: $0
+    Payouts/Month: 2
+    Processing Days: 2
+    Daily Payouts: No
+    Buffer Zone: No
+    Monthly Recurring: YES
+    All Fees Included: No
+    Max Funded Accounts: 2
+    Max Account Size: $200,000
+
+  AUTOMATION:
+    Bots Banned: No
+    Semi-Auto Only: No
+    Copy Restricted: No
+    No API/Webhook: No
+    News Blackout: No
+    Full Auto Allowed: No
+
+  PROMOS (Apr 2026):
+    (no code) — Up to 60% off Gauntlet Mini — seasonal sales
+
+  ACCOUNTS:
+  ----------------------------------------------------------------------------
+
+  [50K Gauntlet] — $50,000
+    Eval Fee: $170
+    Monthly Fee: $170
+    Activation Fee: $149
+    Reset Fee: $100
+    Total Entry Cost: $319
+    Drawdown: $2000 (4.0%) — trailing_eod
+    Daily Loss Limit: $1000
+    Profit Target: $3000 (6.0%)
+    First Payout: 14 trading days
+    Payout Cap: $2000
+
+    SCORES:
+      TR(Trust):     15/15
+      RS(Rules):     3/10
+      SV(Survive):   14/18
+      PS(PaySpeed):  7/12
+      PC(PayCeil):   6/9
+      AF(Algo):      10/10
+      BF(Beginner):  2/9
+      CE(CostEff):   6/12
+      SC(Scale):     3/5
+      COMPOSITE:     66/100
+
+  [100K Gauntlet] — $100,000
+    Eval Fee: $325
+    Monthly Fee: $325
+    Activation Fee: $149
+    Reset Fee: $150
+    Total Entry Cost: $474
+    Drawdown: $3000 (3.0%) — trailing_eod
+    Daily Loss Limit: $2000
+    Profit Target: $6000 (6.0%)
+    First Payout: 14 trading days
+    Payout Cap: $3000
+
+    SCORES:
+      TR(Trust):     15/15
+      RS(Rules):     3/10
+      SV(Survive):   12/18
+      PS(PaySpeed):  7/12
+      PC(PayCeil):   6/9
+      AF(Algo):      10/10
+      BF(Beginner):  1/9
+      CE(CostEff):   4/12
+      SC(Scale):     3/5
+      COMPOSITE:     61/100
+
+  [150K Gauntlet] — $150,000
+    Eval Fee: $350
+    Monthly Fee: $350
+    Activation Fee: $149
+    Reset Fee: $175
+    Total Entry Cost: $499
+    Drawdown: $4500 (3.0%) — trailing_eod
+    Daily Loss Limit: $3000
+    Profit Target: $9000 (6.0%)
+    First Payout: 14 trading days
+    Payout Cap: $4500
+
+    SCORES:
+      TR(Trust):     15/15
+      RS(Rules):     3/10
+      SV(Survive):   12/18
+      PS(PaySpeed):  7/12
+      PC(PayCeil):   7/9
+      AF(Algo):      10/10
+      BF(Beginner):  1/9
+      CE(CostEff):   3/12
+      SC(Scale):     3/5
+      COMPOSITE:     61/100
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ELITE TRADER FUNDING (etf)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  FIRM-LEVEL RULES:
+    Consistency Rule: No
+    Daily Loss Limit: No
+    Scaling Plan: No
+    News Restricted: No
+    Multi-Phase Rules: No
+    Min Trading Days: 5
+    No Overnight: YES
+    Drawdown Type: trailing_eod
+    DD Locks at Target: YES
+    DD Never Locks: No
+    Profit Split: 90%
+    First $X at 100%: $12500
+    Payouts/Month: 4
+    Processing Days: 2
+    Daily Payouts: No
+    Buffer Zone: No
+    Monthly Recurring: YES
+    All Fees Included: No
+    Max Funded Accounts: 20
+    Max Account Size: $300,000
+
+  AUTOMATION:
+    Bots Banned: No
+    Semi-Auto Only: No
+    Copy Restricted: No
+    No API/Webhook: No
+    News Blackout: No
+    Full Auto Allowed: No
+
+  PROMOS (Apr 2026):
+    (no code) — Up to 80% off evaluations — rotating flash sales
+
+  ACCOUNTS:
+  ----------------------------------------------------------------------------
+
+  [50K 1-Step] — $50,000
+    Eval Fee: $197
+    Monthly Fee: $197
+    Reset Fee: $100
+    Total Entry Cost: $197
+    Drawdown: $2000 (4.0%) — trailing_eod
+    Profit Target: $3000 (6.0%)
+    First Payout: 8 trading days
+    Payout Cap: UNCAPPED
+
+    SCORES:
+      TR(Trust):     6/15
+      RS(Rules):     9/10
+      SV(Survive):   17/18
+      PS(PaySpeed):  10/12
+      PC(PayCeil):   9/9
+      AF(Algo):      10/10
+      BF(Beginner):  5/9
+      CE(CostEff):   8/12
+      SC(Scale):     5/5
+      COMPOSITE:     79/100
+
+  [100K 1-Step] — $100,000
+    Eval Fee: $247
+    Monthly Fee: $247
+    Reset Fee: $125
+    Total Entry Cost: $247
+    Drawdown: $3000 (3.0%) — trailing_eod
+    Profit Target: $6000 (6.0%)
+    First Payout: 8 trading days
+    Payout Cap: UNCAPPED
+
+    SCORES:
+      TR(Trust):     6/15
+      RS(Rules):     9/10
+      SV(Survive):   14/18
+      PS(PaySpeed):  10/12
+      PC(PayCeil):   9/9
+      AF(Algo):      10/10
+      BF(Beginner):  4/9
+      CE(CostEff):   6/12
+      SC(Scale):     5/5
+      COMPOSITE:     73/100
+
+  [150K 1-Step] — $150,000
+    Eval Fee: $347
+    Monthly Fee: $347
+    Reset Fee: $175
+    Total Entry Cost: $347
+    Drawdown: $5000 (3.3%) — trailing_eod
+    Profit Target: $9000 (6.0%)
+    First Payout: 8 trading days
+    Payout Cap: UNCAPPED
+
+    SCORES:
+      TR(Trust):     6/15
+      RS(Rules):     9/10
+      SV(Survive):   16/18
+      PS(PaySpeed):  10/12
+      PC(PayCeil):   9/9
+      AF(Algo):      10/10
+      BF(Beginner):  5/9
+      CE(CostEff):   4/12
+      SC(Scale):     5/5
+      COMPOSITE:     74/100
+
+  [250K 1-Step] — $250,000
+    Eval Fee: $597
+    Monthly Fee: $597
+    Reset Fee: $300
+    Total Entry Cost: $597
+    Drawdown: $6500 (2.6%) — trailing_eod
+    Profit Target: $15000 (6.0%)
+    First Payout: 8 trading days
+    Payout Cap: UNCAPPED
+
+    SCORES:
+      TR(Trust):     6/15
+      RS(Rules):     9/10
+      SV(Survive):   14/18
+      PS(PaySpeed):  10/12
+      PC(PayCeil):   9/9
+      AF(Algo):      10/10
+      BF(Beginner):  4/9
+      CE(CostEff):   3/12
+      SC(Scale):     5/5
+      COMPOSITE:     70/100
+
+  [25K Static] — $25,000
+    Eval Fee: $277
+    Monthly Fee: $277
+    Reset Fee: $140
+    Total Entry Cost: $277
+    Drawdown: $750 (3.0%) — static
+    Profit Target: $1750 (7.0%)
+    First Payout: 8 trading days
+    Payout Cap: UNCAPPED
+
+    SCORES:
+      TR(Trust):     6/15
+      RS(Rules):     9/10
+      SV(Survive):   12/18
+      PS(PaySpeed):  10/12
+      PC(PayCeil):   9/9
+      AF(Algo):      10/10
+      BF(Beginner):  3/9
+      CE(CostEff):   6/12
+      SC(Scale):     5/5
+      COMPOSITE:     70/100
+
+  [50K Static] — $50,000
+    Eval Fee: $497
+    Monthly Fee: $497
+    Reset Fee: $250
+    Total Entry Cost: $497
+    Drawdown: $1500 (3.0%) — static
+    Profit Target: $3500 (7.0%)
+    First Payout: 8 trading days
+    Payout Cap: UNCAPPED
+
+    SCORES:
+      TR(Trust):     6/15
+      RS(Rules):     9/10
+      SV(Survive):   12/18
+      PS(PaySpeed):  10/12
+      PC(PayCeil):   9/9
+      AF(Algo):      10/10
+      BF(Beginner):  3/9
+      CE(CostEff):   3/12
+      SC(Scale):     5/5
+      COMPOSITE:     67/100
+
+
+
+================================================================================
+SECTION 4: RANKINGS BY COMPOSITE SCORE
+================================================================================
+
+ALL ACCOUNTS RANKED (53 total):
+
+Rank | Firm                  | Plan              | Size     | Composite | TR RS SV PS PC AF BF CE SC
+--------------------------------------------------------------------------------------------------------------
+  1  | My Funded Futures     | 50K Core          |   $50,000 |    85     | 10  7  17  10  9  10  7  12  3
+  2  | My Funded Futures     | 50K Pro           |   $50,000 |    82     | 10  9  17  8  9  10  6  10  3
+  3  | Topstep               | 50K Standard      |   $50,000 |    80     | 13  5  14  9  7  10  7  11  4
+  4  | Tradeify              | 25K Growth        |   $25,000 |    80     | 8  6  15  9  8  10  8  12  4
+  5  | Lucid Trading         | 50K Flex          |   $50,000 |    80     | 5  8  17  10  7  10  8  11  4
+  6  | My Funded Futures     | 100K Core         |  $100,000 |    80     | 10  7  14  10  9  10  6  11  3
+  7  | My Funded Futures     | 150K Core         |  $150,000 |    80     | 10  7  14  10  9  10  6  11  3
+  8  | Tradeify              | 50K Growth        |   $50,000 |    79     | 8  6  15  9  8  10  7  12  4
+  9  | Lucid Trading         | 25K Flex          |   $25,000 |    79     | 5  8  17  10  6  10  8  11  4
+ 10  | Bulenox               | 25K Master        |   $25,000 |    79     | 9  7  14  10  9  6  8  11  5
+ 11  | Bulenox               | 50K Master        |   $50,000 |    79     | 9  7  14  10  9  6  8  11  5
+ 12  | DayTraders            | 25K Trail         |   $25,000 |    79     | 6  8  13  10  9  10  7  11  5
+ 13  | DayTraders            | 50K Trail         |   $50,000 |    79     | 6  8  13  10  9  10  7  11  5
+ 14  | Elite Trader Funding  | 50K 1-Step        |   $50,000 |    79     | 6  9  17  10  9  10  5  8  5
+ 15  | My Funded Futures     | 100K Pro          |  $100,000 |    78     | 10  9  14  8  9  10  5  10  3
+ 16  | FundedNext Futures    | 25K Rapid         |   $25,000 |    78     | 10  9  17  10  9  2  7  12  2
+ 17  | FundedNext Futures    | 50K Rapid         |   $50,000 |    78     | 10  9  17  10  9  2  7  12  2
+ 18  | Apex Trader Funding   | 50K EOD           |   $50,000 |    77     | 4  8  18  9  7  6  8  12  5
+ 19  | Lucid Trading         | 50K Pro           |   $50,000 |    77     | 5  5  15  12  6  10  9  11  4
+ 20  | My Funded Futures     | 150K Pro          |  $150,000 |    77     | 10  9  14  8  9  10  5  9  3
+ 21  | Apex Trader Funding   | 25K               |   $25,000 |    76     | 4  8  18  9  6  6  8  12  5
+ 22  | Topstep               | 100K Standard     |  $100,000 |    75     | 13  5  12  9  7  10  5  10  4
+ 23  | Tradeify              | 100K Growth       |  $100,000 |    75     | 8  6  14  9  9  10  6  9  4
+ 24  | DayTraders            | 100K Trail        |  $100,000 |    75     | 6  8  10  10  9  10  6  11  5
+ 25  | Apex Trader Funding   | 150K              |  $150,000 |    74     | 4  8  16  9  8  6  8  10  5
+ 26  | Topstep               | 150K Standard     |  $150,000 |    74     | 13  5  12  9  8  10  4  9  4
+ 27  | Take Profit Trader    | 25K PRO           |   $25,000 |    74     | 14  8  16  8  7  3  5  9  4
+ 28  | Tradeify              | 150K Growth       |  $150,000 |    74     | 8  6  14  9  9  10  6  8  4
+ 29  | Lucid Trading         | 100K Flex         |  $100,000 |    74     | 5  8  14  10  7  10  6  10  4
+ 30  | Bulenox               | 100K Master       |  $100,000 |    74     | 9  7  12  10  9  6  7  9  5
+ 31  | FundedNext Futures    | 100K Rapid        |  $100,000 |    74     | 10  9  14  10  9  2  6  12  2
+ 32  | Elite Trader Funding  | 150K 1-Step       |  $150,000 |    74     | 6  9  16  10  9  10  5  4  5
+ 33  | Lucid Trading         | 150K Flex         |  $150,000 |    73     | 5  8  14  10  7  10  6  9  4
+ 34  | Bulenox               | 150K Master       |  $150,000 |    73     | 9  7  12  10  9  6  7  8  5
+ 35  | FundedNext Futures    | 50K Legacy        |   $50,000 |    73     | 10  7  14  10  9  2  7  12  2
+ 36  | Elite Trader Funding  | 100K 1-Step       |  $100,000 |    73     | 6  9  14  10  9  10  4  6  5
+ 37  | Take Profit Trader    | 50K PRO           |   $50,000 |    72     | 14  8  15  8  7  3  4  9  4
+ 38  | Apex Trader Funding   | 100K              |  $100,000 |    71     | 4  8  14  9  7  6  7  11  5
+ 39  | Take Profit Trader    | 75K PRO           |   $75,000 |    70     | 14  8  15  8  7  3  4  7  4
+ 40  | Elite Trader Funding  | 250K 1-Step       |  $250,000 |    70     | 6  9  14  10  9  10  4  3  5
+ 41  | Elite Trader Funding  | 25K Static        |   $25,000 |    70     | 6  9  12  10  9  10  3  6  5
+ 42  | Take Profit Trader    | 100K PRO          |  $100,000 |    69     | 14  8  15  8  7  3  4  6  4
+ 43  | Elite Trader Funding  | 50K Static        |   $50,000 |    67     | 6  9  12  10  9  10  3  3  5
+ 44  | Earn2Trade            | 50K Gauntlet      |   $50,000 |    66     | 15  3  14  7  6  10  2  6  3
+ 45  | Take Profit Trader    | 150K PRO          |  $150,000 |    65     | 14  8  12  8  7  3  3  6  4
+ 46  | Alpha Futures         | 25K Zero          |   $25,000 |    64     | 4  6  14  10  6  1  8  12  3
+ 47  | Alpha Futures         | 50K Advanced      |   $50,000 |    64     | 4  9  15  9  9  2  4  9  3
+ 48  | Alpha Futures         | 50K Zero          |   $50,000 |    61     | 4  6  14  10  6  1  7  10  3
+ 49  | Earn2Trade            | 100K Gauntlet     |  $100,000 |    61     | 15  3  12  7  6  10  1  4  3
+ 50  | Earn2Trade            | 150K Gauntlet     |  $150,000 |    61     | 15  3  12  7  7  10  1  3  3
+ 51  | Alpha Futures         | 150K Advanced     |  $150,000 |    59     | 4  9  15  9  9  2  3  5  3
+ 52  | Alpha Futures         | 50K Standard      |   $50,000 |    58     | 4  4  14  7  8  1  7  10  3
+ 53  | Alpha Futures         | 100K Standard     |  $100,000 |    53     | 4  4  14  7  8  1  4  8  3
+
+
+
+================================================================================
+SECTION 5: BEST 50K ACCOUNT PER FIRM (Reference Comparison)
+================================================================================
+
+Firm                  | Plan              | Eval$  | DD$    | Target$ | Split | Composite | TR RS SV PS PC AF BF CE SC
+----------------------------------------------------------------------------------------------------------------------------------
+My Funded Futures     | 50K Core          |    $77 |  $2000 |   $3000 |   90% |    85     | 10  7  17  10  9  10  7  12  3
+Topstep               | 50K Standard      |    $49 |  $2000 |   $3000 |   90% |    80     | 13  5  14  9  7  10  7  11  4
+Lucid Trading         | 50K Flex          |   $135 |  $2000 |   $3000 |   90% |    80     | 5  8  17  10  7  10  8  11  4
+Tradeify              | 50K Growth        |   $139 |  $2000 |   $3000 |   90% |    79     | 8  6  15  9  8  10  7  12  4
+Bulenox               | 50K Master        |   $175 |  $2000 |   $3000 |   90% |    79     | 9  7  14  10  9  6  8  11  5
+DayTraders            | 50K Trail         |    $38 |  $2000 |   $3000 |  100% |    79     | 6  8  13  10  9  10  7  11  5
+Elite Trader Funding  | 50K 1-Step        |   $197 |  $2000 |   $3000 |   90% |    79     | 6  9  17  10  9  10  5  8  5
+FundedNext Futures    | 50K Rapid         |   $129 |  $2000 |   $3000 |   90% |    78     | 10  9  17  10  9  2  7  12  2
+Apex Trader Funding   | 50K EOD           |   $207 |  $2500 |   $3000 |   90% |    77     | 4  8  18  9  7  6  8  12  5
+Take Profit Trader    | 50K PRO           |   $170 |  $2000 |   $3000 |   80% |    72     | 14  8  15  8  7  3  4  9  4
+Earn2Trade            | 50K Gauntlet      |   $170 |  $2000 |   $3000 |   80% |    66     | 15  3  14  7  6  10  2  6  3
+Alpha Futures         | 50K Advanced      |   $139 |  $1750 |   $4000 |   90% |    64     | 4  9  15  9  9  2  4  9  3
+
+
+
+================================================================================
+SECTION 6: CSV DATA (paste into spreadsheet)
+================================================================================
+
+Firm,Plan,Account Size,Eval Fee,Monthly Fee,Activation Fee,Reset Fee,Drawdown $,Drawdown %,Drawdown Type,Daily Loss Limit,Profit Target $,Profit Target %,Profit Split,First $ at 100%,Payouts/Month,Processing Days,First Payout Days,Payout Cap,Buffer Zone,Consistency Rule,Consistency %,Daily Loss Limit Rule,Scaling Plan,News Restricted,Multi-Phase,Min Days,No Overnight,Bots Banned,Semi-Auto Only,Copy Restricted,No API,News Blackout,Full Auto,Monthly Recurring,All Fees Incl,Max Accounts,Max Size,TR,RS,SV,PS,PC,AF,BF,CE,SC,COMPOSITE
+Apex Trader Funding,25K,25000,118,0,0,0,1500,6.0,trailing_eod,,1500,6.0,90%,0,2,2,8,1500,0,Y,50,N,N,N,N,0,Y,Y,N,N,N,N,N,N,Y,20,300000,4,8,18,9,6,6,8,12,5,76
+Apex Trader Funding,50K EOD,50000,207,0,0,0,2500,5.0,trailing_eod,,3000,6.0,90%,0,2,2,8,2000,0,Y,50,N,N,N,N,0,Y,Y,N,N,N,N,N,N,Y,20,300000,4,8,18,9,7,6,8,12,5,77
+Apex Trader Funding,100K,100000,357,0,0,0,3000,3.0,trailing_eod,,6000,6.0,90%,0,2,2,8,3000,0,Y,50,N,N,N,N,0,Y,Y,N,N,N,N,N,N,Y,20,300000,4,8,14,9,7,6,7,11,5,71
+Apex Trader Funding,150K,150000,799,0,0,0,5000,3.3,trailing_eod,,9000,6.0,90%,0,2,2,8,5000,0,Y,50,N,N,N,N,0,Y,Y,N,N,N,N,N,N,Y,20,300000,4,8,16,9,8,6,8,10,5,74
+Topstep,50K Standard,50000,49,49,149,49,2000,4.0,trailing_eod,1000,3000,6.0,90%,0,4,2,8,2000,0,Y,50,Y,Y,N,N,2,Y,N,N,N,N,N,Y,N,N,5,150000,13,5,14,9,7,10,7,11,4,80
+Topstep,100K Standard,100000,99,99,149,99,3000,3.0,trailing_eod,2000,6000,6.0,90%,0,4,2,8,3000,0,Y,50,Y,Y,N,N,2,Y,N,N,N,N,N,Y,N,N,5,150000,13,5,12,9,7,10,5,10,4,75
+Topstep,150K Standard,150000,149,149,149,149,4500,3.0,trailing_eod,3000,9000,6.0,90%,0,4,2,8,4500,0,Y,50,Y,Y,N,N,2,Y,N,N,N,N,N,Y,N,N,5,150000,13,5,12,9,8,10,4,9,4,74
+Take Profit Trader,25K PRO,25000,150,150,130,100,1500,6.0,trailing_intraday,,1500,6.0,80%,0,4,1,10,UNCAPPED,1500,N,0,N,N,Y,N,5,Y,Y,N,N,Y,Y,N,N,N,5,150000,14,8,16,8,7,3,5,9,4,74
+Take Profit Trader,50K PRO,50000,170,170,130,100,2000,4.0,trailing_intraday,,3000,6.0,80%,0,4,1,10,UNCAPPED,2000,N,0,N,N,Y,N,5,Y,Y,N,N,Y,Y,N,N,N,5,150000,14,8,15,8,7,3,4,9,4,72
+Take Profit Trader,75K PRO,75000,245,245,130,100,3000,4.0,trailing_intraday,,4500,6.0,80%,0,4,1,10,UNCAPPED,3000,N,0,N,N,Y,N,5,Y,Y,N,N,Y,Y,N,N,N,5,150000,14,8,15,8,7,3,4,7,4,70
+Take Profit Trader,100K PRO,100000,330,330,130,100,4000,4.0,trailing_intraday,,6000,6.0,80%,0,4,1,10,UNCAPPED,4000,N,0,N,N,Y,N,5,Y,Y,N,N,Y,Y,N,N,N,5,150000,14,8,15,8,7,3,4,6,4,69
+Take Profit Trader,150K PRO,150000,360,360,130,100,4500,3.0,trailing_intraday,,9000,6.0,80%,0,4,1,10,UNCAPPED,4500,N,0,N,N,Y,N,5,Y,Y,N,N,Y,Y,N,N,N,5,150000,14,8,12,8,7,3,3,6,4,65
+Tradeify,25K Growth,25000,99,99,0,60,1000,4.0,trailing_eod,600,1500,6.0,90%,15000,3,1,12,1000,0,Y,35,Y,Y,N,N,1,N,N,N,N,N,N,N,N,Y,5,150000,8,6,15,9,8,10,8,12,4,80
+Tradeify,50K Growth,50000,139,139,0,85,2000,4.0,trailing_eod,1250,3000,6.0,90%,15000,3,1,12,1500,0,Y,35,Y,Y,N,N,1,N,N,N,N,N,N,N,N,Y,5,150000,8,6,15,9,8,10,7,12,4,79
+Tradeify,100K Growth,100000,249,249,0,169,3500,3.5,trailing_eod,2500,6000,6.0,90%,15000,3,1,12,2500,0,Y,35,Y,Y,N,N,1,N,N,N,N,N,N,N,N,Y,5,150000,8,6,14,9,9,10,6,9,4,75
+Tradeify,150K Growth,150000,359,359,0,189,5000,3.3,trailing_eod,3750,9000,6.0,90%,15000,3,1,12,3500,0,Y,35,Y,Y,N,N,1,N,N,N,N,N,N,N,N,Y,5,150000,8,6,14,9,9,10,6,8,4,74
+Alpha Futures,25K Zero,25000,79,79,0,69,1000,4.0,trailing_eod,500,1500,6.0,90%,0,4,2,7,1000,0,Y,40,Y,N,Y,N,1,Y,Y,Y,N,Y,Y,N,N,N,5,100000,4,6,14,10,6,1,8,12,3,64
+Alpha Futures,50K Zero,50000,119,119,0,109,2000,4.0,trailing_eod,1000,3000,6.0,90%,0,4,2,7,1500,0,Y,40,Y,N,Y,N,1,Y,Y,Y,N,Y,Y,N,N,N,5,100000,4,6,14,10,6,1,7,10,3,61
+Alpha Futures,50K Standard,50000,79,79,149,59,2000,4.0,trailing_eod,1000,3000,6.0,80%,0,2,2,14,15000,0,Y,40,Y,Y,Y,N,1,Y,Y,Y,N,Y,Y,N,N,N,3,150000,4,4,14,7,8,1,7,10,3,58
+Alpha Futures,100K Standard,100000,159,159,149,129,4000,4.0,trailing_eod,2000,6000,6.0,80%,0,2,2,14,15000,0,Y,40,Y,Y,Y,N,1,Y,Y,Y,N,Y,Y,N,N,N,3,150000,4,4,14,7,8,1,4,8,3,53
+Alpha Futures,50K Advanced,50000,139,139,149,139,1750,3.5,trailing_eod,,4000,8.0,90%,0,4,2,7,15000,0,N,0,N,N,N,N,1,Y,Y,Y,N,Y,N,N,N,N,3,150000,4,9,15,9,9,2,4,9,3,64
+Alpha Futures,150K Advanced,150000,419,419,149,419,5250,3.5,trailing_eod,,12000,8.0,90%,0,4,2,7,15000,0,N,0,N,N,N,N,1,Y,Y,Y,N,Y,N,N,N,N,3,150000,4,9,15,9,9,2,3,5,3,59
+Lucid Trading,25K Flex,25000,100,0,0,33,1000,4.0,trailing_eod,,1250,5.0,90%,0,4,0,7,1000,0,N,0,N,Y,N,N,2,Y,N,N,N,N,N,N,N,N,5,150000,5,8,17,10,6,10,8,11,4,79
+Lucid Trading,50K Flex,50000,135,0,0,45,2000,4.0,trailing_eod,,3000,6.0,90%,0,4,0,7,2000,0,N,0,N,Y,N,N,2,Y,N,N,N,N,N,N,N,N,5,150000,5,8,17,10,7,10,8,11,4,80
+Lucid Trading,100K Flex,100000,225,0,0,70,3000,3.0,trailing_eod,,6000,6.0,90%,0,4,0,7,2500,0,N,0,N,Y,N,N,2,Y,N,N,N,N,N,N,N,N,5,150000,5,8,14,10,7,10,6,10,4,74
+Lucid Trading,150K Flex,150000,368,0,0,91,4500,3.0,trailing_eod,,9000,6.0,90%,0,4,0,7,3000,0,N,0,N,Y,N,N,2,Y,N,N,N,N,N,N,N,N,5,150000,5,8,14,10,7,10,6,9,4,73
+Lucid Trading,50K Pro,50000,160,0,0,45,2000,4.0,trailing_eod,1200,3000,6.0,90%,0,8,0,5,1500,0,Y,40,Y,Y,N,N,1,Y,N,N,N,N,N,N,N,N,5,150000,5,5,15,12,6,10,9,11,4,77
+My Funded Futures,50K Core,50000,77,0,0,0,2000,4.0,trailing_eod,,3000,6.0,90%,10000,4,1,7,5000,0,Y,40,N,Y,N,N,2,Y,N,N,N,N,N,N,N,N,3,150000,10,7,17,10,9,10,7,12,3,85
+My Funded Futures,100K Core,100000,137,0,0,0,3000,3.0,trailing_eod,,6000,6.0,90%,10000,4,1,7,5000,0,Y,40,N,Y,N,N,2,Y,N,N,N,N,N,N,N,N,3,150000,10,7,14,10,9,10,6,11,3,80
+My Funded Futures,150K Core,150000,197,0,0,0,4500,3.0,trailing_eod,,9000,6.0,90%,10000,4,1,7,5000,0,Y,40,N,Y,N,N,2,Y,N,N,N,N,N,N,N,N,3,150000,10,7,14,10,9,10,6,11,3,80
+My Funded Futures,50K Pro,50000,229,0,0,0,2000,4.0,trailing_eod,,3000,6.0,90%,10000,2,1,14,UNCAPPED,0,N,0,N,N,N,N,2,Y,N,N,N,N,N,N,N,N,3,150000,10,9,17,8,9,10,6,10,3,82
+My Funded Futures,100K Pro,100000,229,0,0,0,3000,3.0,trailing_eod,,6000,6.0,90%,10000,2,1,14,UNCAPPED,0,N,0,N,N,N,N,2,Y,N,N,N,N,N,N,N,N,3,150000,10,9,14,8,9,10,5,10,3,78
+My Funded Futures,150K Pro,150000,350,0,0,0,4500,3.0,trailing_eod,,9000,6.0,90%,10000,2,1,14,UNCAPPED,0,N,0,N,N,N,N,2,Y,N,N,N,N,N,N,N,N,3,150000,10,9,14,8,9,10,5,9,3,77
+Bulenox,25K Master,25000,145,0,0,87,1000,4.0,trailing_eod,500,1500,6.0,90%,10000,4,1,7,2500,0,Y,40,Y,N,N,N,0,Y,Y,N,N,N,N,N,N,N,11,250000,9,7,14,10,9,6,8,11,5,79
+Bulenox,50K Master,50000,175,0,0,105,2000,4.0,trailing_eod,1000,3000,6.0,90%,10000,4,1,7,5000,0,Y,40,Y,N,N,N,0,Y,Y,N,N,N,N,N,N,N,11,250000,9,7,14,10,9,6,8,11,5,79
+Bulenox,100K Master,100000,255,0,0,153,3000,3.0,trailing_eod,2000,6000,6.0,90%,10000,4,1,7,5000,0,Y,40,Y,N,N,N,0,Y,Y,N,N,N,N,N,N,N,11,250000,9,7,12,10,9,6,7,9,5,74
+Bulenox,150K Master,150000,355,0,0,213,4500,3.0,trailing_eod,2500,9000,6.0,90%,10000,4,1,7,5000,0,Y,40,Y,N,N,N,0,Y,Y,N,N,N,N,N,N,N,11,250000,9,7,12,10,9,6,7,8,5,73
+DayTraders,25K Trail,25000,22,22,130,22,1000,4.0,trailing_intraday,,1500,6.0,100%,0,4,0,7,UNCAPPED,0,Y,50,N,N,N,N,4,Y,N,N,N,N,N,N,N,N,15,300000,6,8,13,10,9,10,7,11,5,79
+DayTraders,50K Trail,50000,38,38,130,38,2000,4.0,trailing_intraday,,3000,6.0,100%,0,4,0,7,UNCAPPED,0,Y,50,N,N,N,N,4,Y,N,N,N,N,N,N,N,N,15,300000,6,8,13,10,9,10,7,11,5,79
+DayTraders,100K Trail,100000,55,55,130,55,3000,3.0,trailing_intraday,,6000,6.0,100%,0,4,0,7,UNCAPPED,0,Y,50,N,N,N,N,4,Y,N,N,N,N,N,N,N,N,15,300000,6,8,10,10,9,10,6,11,5,75
+FundedNext Futures,25K Rapid,25000,79,0,0,0,1000,4.0,trailing_eod,,1500,6.0,90%,10000,4,0,7,2500,0,N,0,N,N,N,N,2,Y,Y,N,Y,Y,N,N,N,Y,5,100000,10,9,17,10,9,2,7,12,2,78
+FundedNext Futures,50K Rapid,50000,129,0,0,0,2000,4.0,trailing_eod,,3000,6.0,90%,10000,4,0,7,5000,0,N,0,N,N,N,N,2,Y,Y,N,Y,Y,N,N,N,Y,5,100000,10,9,17,10,9,2,7,12,2,78
+FundedNext Futures,100K Rapid,100000,279,0,0,0,2500,2.5,trailing_eod,,5000,5.0,90%,10000,4,0,7,5000,0,N,0,N,N,N,N,2,Y,Y,N,Y,Y,N,N,N,Y,5,100000,10,9,14,10,9,2,6,12,2,74
+FundedNext Futures,50K Legacy,50000,129,0,0,0,2000,4.0,trailing_eod,1000,2500,5.0,90%,10000,4,0,7,5000,0,Y,40,Y,N,N,N,2,Y,Y,N,Y,Y,N,N,N,Y,5,100000,10,7,14,10,9,2,7,12,2,73
+Earn2Trade,50K Gauntlet,50000,170,170,149,100,2000,4.0,trailing_eod,1000,3000,6.0,80%,0,2,2,14,2000,0,Y,50,Y,Y,N,Y,10,Y,N,N,N,N,N,N,Y,N,2,200000,15,3,14,7,6,10,2,6,3,66
+Earn2Trade,100K Gauntlet,100000,325,325,149,150,3000,3.0,trailing_eod,2000,6000,6.0,80%,0,2,2,14,3000,0,Y,50,Y,Y,N,Y,10,Y,N,N,N,N,N,N,Y,N,2,200000,15,3,12,7,6,10,1,4,3,61
+Earn2Trade,150K Gauntlet,150000,350,350,149,175,4500,3.0,trailing_eod,3000,9000,6.0,80%,0,2,2,14,4500,0,Y,50,Y,Y,N,Y,10,Y,N,N,N,N,N,N,Y,N,2,200000,15,3,12,7,7,10,1,3,3,61
+Elite Trader Funding,50K 1-Step,50000,197,197,0,100,2000,4.0,trailing_eod,,3000,6.0,90%,12500,4,2,8,UNCAPPED,0,N,0,N,N,N,N,5,Y,N,N,N,N,N,N,Y,N,20,300000,6,9,17,10,9,10,5,8,5,79
+Elite Trader Funding,100K 1-Step,100000,247,247,0,125,3000,3.0,trailing_eod,,6000,6.0,90%,12500,4,2,8,UNCAPPED,0,N,0,N,N,N,N,5,Y,N,N,N,N,N,N,Y,N,20,300000,6,9,14,10,9,10,4,6,5,73
+Elite Trader Funding,150K 1-Step,150000,347,347,0,175,5000,3.3,trailing_eod,,9000,6.0,90%,12500,4,2,8,UNCAPPED,0,N,0,N,N,N,N,5,Y,N,N,N,N,N,N,Y,N,20,300000,6,9,16,10,9,10,5,4,5,74
+Elite Trader Funding,250K 1-Step,250000,597,597,0,300,6500,2.6,trailing_eod,,15000,6.0,90%,12500,4,2,8,UNCAPPED,0,N,0,N,N,N,N,5,Y,N,N,N,N,N,N,Y,N,20,300000,6,9,14,10,9,10,4,3,5,70
+Elite Trader Funding,25K Static,25000,277,277,0,140,750,3.0,static,,1750,7.0,90%,12500,4,2,8,UNCAPPED,0,N,0,N,N,N,N,5,Y,N,N,N,N,N,N,Y,N,20,50000,6,9,12,10,9,10,3,6,5,70
+Elite Trader Funding,50K Static,50000,497,497,0,250,1500,3.0,static,,3500,7.0,90%,12500,4,2,8,UNCAPPED,0,N,0,N,N,N,N,5,Y,N,N,N,N,N,N,Y,N,20,50000,6,9,12,10,9,10,3,3,5,67
+
+
+
+================================================================================
+END OF REVIEW DOCUMENT
+================================================================================

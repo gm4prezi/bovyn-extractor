@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BOVYN Extractor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&family=Barlow+Condensed:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="BOVYN_Secondary_Mark.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="home-body">
+
+  <div class="home-wrapper">
+    <!-- Logo -->
+    <div class="home-brand">
+      <img src="BOVYN_Secondary_Mark.png" alt="BOVYN" class="logo-mark">
+      <div class="brand-text">
+        <span class="brand-name">BOVYN</span>
+        <span class="brand-tag">Extractor</span>
+      </div>
+    </div>
+
+    <!-- Video Player -->
+    <div class="video-player" id="video-player">
+      <div class="video-play-overlay" id="video-play-overlay">
+        <div class="play-glow"></div>
+        <button class="play-btn" id="play-btn" aria-label="Watch the overview">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <span class="play-label">Watch the Overview</span>
+        <span class="play-duration">1:20</span>
+      </div>
+
+      <div class="video-progress" id="video-progress">
+        <div class="video-progress-bar" id="video-progress-bar"></div>
+      </div>
+
+      <div class="video-controls" id="video-controls">
+        <button class="vc-btn" id="vc-pause" aria-label="Pause">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+        </button>
+        <span class="vc-time" id="vc-time">0:00 / 1:20</span>
+        <button class="vc-btn" id="vc-restart" aria-label="Restart">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+        </button>
+      </div>
+
+      <div class="video-scenes" id="video-scenes">
+        <div class="v-scene active" data-scene="0" data-duration="10">
+          <div class="scene-bg scene-bg-grid"></div>
+          <div class="scene-content scene-center">
+            <img src="BOVYN_Secondary_Mark.png" alt="BOVYN" class="scene-logo">
+            <h2 class="scene-headline">BOVYN <span class="amber">Extractor</span></h2>
+            <p class="scene-sub">The prop firm scoring engine that tells you<br>exactly where to put your money.</p>
+          </div>
+        </div>
+
+        <div class="v-scene" data-scene="1" data-duration="12">
+          <div class="scene-bg scene-bg-red"></div>
+          <div class="scene-content scene-center">
+            <span class="scene-badge scene-badge-bear">The Problem</span>
+            <h2 class="scene-headline">53 accounts. 12 firms.<br><span class="text-muted-scene">Which one won't burn your capital?</span></h2>
+            <div class="scene-stats-row">
+              <div class="scene-stat"><span class="stat-num">73%</span><span class="stat-label">of traders pick the wrong firm</span></div>
+              <div class="scene-stat"><span class="stat-num">$2.4K</span><span class="stat-label">avg lost to bad prop firm choice</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="v-scene" data-scene="2" data-duration="14">
+          <div class="scene-bg scene-bg-grid"></div>
+          <div class="scene-content scene-center">
+            <span class="scene-badge">Firm Scorer</span>
+            <h2 class="scene-headline">9 dimensions. <span class="amber">0&ndash;100</span> composite.</h2>
+            <p class="scene-sub">Trust, survivability, payout speed, algo-friendliness, cost efficiency &mdash; every factor that matters, weighted and scored.</p>
+            <div class="scene-categories">
+              <span class="scene-cat">TR 15</span><span class="scene-cat">RS 10</span><span class="scene-cat">SV 18</span>
+              <span class="scene-cat">PS 12</span><span class="scene-cat">PC 9</span><span class="scene-cat">AF 10</span>
+              <span class="scene-cat">BF 9</span><span class="scene-cat">CE 12</span><span class="scene-cat">SC 5</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="v-scene" data-scene="3" data-duration="12">
+          <div class="scene-bg scene-bg-grid"></div>
+          <div class="scene-content scene-center">
+            <span class="scene-badge">Best Accounts</span>
+            <h2 class="scene-headline">Every plan. Every size.<br><span class="amber">Ranked objectively.</span></h2>
+            <p class="scene-sub">Filter by account size, sort by score, and find the best deal for your budget in seconds.</p>
+          </div>
+        </div>
+
+        <div class="v-scene" data-scene="4" data-duration="12">
+          <div class="scene-bg scene-bg-grid"></div>
+          <div class="scene-content scene-center">
+            <span class="scene-badge">Compare Tool</span>
+            <h2 class="scene-headline">Side by side.<br><span class="amber">Dimension by dimension.</span></h2>
+            <p class="scene-sub">Pick any two firms and see exactly where each one wins &mdash; and where it falls short.</p>
+            <div class="scene-vs">
+              <span class="scene-vs-firm">Firm A</span>
+              <span class="scene-vs-badge">VS</span>
+              <span class="scene-vs-firm">Firm B</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="v-scene" data-scene="5" data-duration="12">
+          <div class="scene-bg scene-bg-grid"></div>
+          <div class="scene-content scene-center">
+            <span class="scene-badge">Goal Planner</span>
+            <h2 class="scene-headline">Set your target.<br><span class="amber">Get a full extraction plan.</span></h2>
+            <p class="scene-sub">Works backward from your cash goal and deadline to recommend specific firm/account stacks with position sizing.</p>
+          </div>
+        </div>
+
+        <div class="v-scene" data-scene="6" data-duration="10">
+          <div class="scene-bg scene-bg-amber"></div>
+          <div class="scene-content scene-center">
+            <img src="BOVYN_Secondary_Mark.png" alt="BOVYN" class="scene-logo">
+            <h2 class="scene-headline">Stop guessing.<br><span class="amber">Start extracting.</span></h2>
+            <div class="scene-cta-row">
+              <a href="app.html#scorer" class="scene-cta-btn">Open Scorer</a>
+              <a href="app.html#accounts" class="scene-cta-btn">Best Accounts</a>
+              <a href="app.html#compare" class="scene-cta-btn">Compare</a>
+              <a href="app.html#planner" class="scene-cta-btn">Goal Planner</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Captions hidden visually, used by TTS narration -->
+      <div class="video-captions" id="video-captions" style="display:none;">
+        <p class="v-caption active" data-scene="0">BOVYN Extractor scores every prop firm so you don't have to guess.</p>
+        <p class="v-caption" data-scene="1">Dozens of firms. Hundreds of plans. Most traders pick based on marketing, not data.</p>
+        <p class="v-caption" data-scene="2">Nine weighted scoring dimensions produce one objective composite score per account.</p>
+        <p class="v-caption" data-scene="3">Every account size, every plan type, ranked and filterable in one view.</p>
+        <p class="v-caption" data-scene="4">Pick two firms and compare across all scoring dimensions side by side.</p>
+        <p class="v-caption" data-scene="5">Enter your cash target and deadline. The planner builds your extraction roadmap.</p>
+        <p class="v-caption" data-scene="6">Your capital. Your rules. Your extraction plan.</p>
+      </div>
+    </div>
+
+    <!-- Tool Links -->
+    <div class="hero-nav-links">
+      <a href="app.html#scorer" class="hero-nav-card">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+        <span>Firm Scorer</span>
+      </a>
+      <a href="app.html#accounts" class="hero-nav-card">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h7v7H3z"/><path d="M14 3h7v7h-7z"/><path d="M3 14h7v7H3z"/><path d="M14 14h7v7h-7z"/></svg>
+        <span>Best Accounts</span>
+      </a>
+      <a href="app.html#compare" class="hero-nav-card">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg>
+        <span>Compare</span>
+      </a>
+      <a href="app.html#planner" class="hero-nav-card">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span>Goal Planner</span>
+      </a>
+    </div>
+
+    <!-- Divider -->
+    <div class="home-divider"></div>
+
+    <!-- Community & BOVYN Links -->
+    <div class="home-community">
+      <a href="https://whop.com/bovyn" target="_blank" rel="noopener" class="home-social home-social-whop" title="Join on Whop">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3.5 5.5L6.5 18.5h2l2-7.5 2 7.5h2l3-13h-2.2l-1.8 8-2-8h-2l-2 8-1.8-8H3.5z"/></svg>
+      </a>
+      <a href="https://discord.gg/bovyn" target="_blank" rel="noopener" class="home-social home-social-discord">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+      </a>
+    </div>
+
+    <!-- BOVYN CTA Banner -->
+    <a href="https://www.bovyn.io" target="_blank" rel="noopener" class="home-cta">
+      <img src="BOVYN_Secondary_Mark.png" alt="BOVYN" width="24" height="24" class="home-cta-logo">
+      <span class="home-cta-text">BOVYN Signals <span class="home-cta-sep">&mdash;</span> Real-time entries, stops &amp; targets</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="home-cta-arrow"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
+    </a>
+  </div>
+
+  <script>
+  // ── Hero Video Player ──
+  (function() {
+    const player = document.getElementById('video-player');
+    const overlay = document.getElementById('video-play-overlay');
+    const playBtn = document.getElementById('play-btn');
+    const scenes = document.querySelectorAll('.v-scene');
+    const captions = document.querySelectorAll('.v-caption');
+    const progressBar = document.getElementById('video-progress-bar');
+    const pauseBtn = document.getElementById('vc-pause');
+    const restartBtn = document.getElementById('vc-restart');
+    const timeDisplay = document.getElementById('vc-time');
+
+    let currentScene = 0, playing = false, paused = false;
+    let sceneTimer = null, progressInterval = null, sceneStart = 0, elapsed = 0;
+    let currentAudio = null;
+    const PAUSE_AFTER = 1800; // ms pause between scenes
+
+    // ElevenLabs audio clips — scene advances when audio ends + pause
+    const audioClips = [];
+    for (let i = 0; i < scenes.length; i++) {
+      const a = new Audio('audio/scene' + i + '.mp3');
+      a.preload = 'auto';
+      audioClips.push(a);
+    }
+
+    // Calculate total duration once all audio loaded
+    let totalDuration = 0;
+    let audioDurations = new Array(scenes.length).fill(5000); // fallback 5s
+    let loadedCount = 0;
+    audioClips.forEach((a, i) => {
+      a.addEventListener('loadedmetadata', () => {
+        audioDurations[i] = (a.duration * 1000) + PAUSE_AFTER;
+        loadedCount++;
+        if (loadedCount === scenes.length) {
+          totalDuration = audioDurations.reduce((s, d) => s + d, 0);
+          timeDisplay.textContent = fmt(0) + ' / ' + fmt(totalDuration);
+        }
+      });
+    });
+    // Fallback total
+    totalDuration = scenes.length * 6800;
+
+    function fmt(ms) { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+
+    function stopAudio() {
+      if (currentAudio) { currentAudio.pause(); currentAudio.currentTime = 0; currentAudio = null; }
+    }
+
+    function showScene(i) {
+      scenes.forEach((s, j) => s.classList.toggle('active', j === i));
+      captions.forEach((c, j) => c.classList.toggle('active', j === i));
+      currentScene = i;
+    }
+
+    function tick() {
+      const t = Math.min(elapsed + (Date.now() - sceneStart), totalDuration);
+      progressBar.style.width = (t / totalDuration * 100) + '%';
+      timeDisplay.textContent = fmt(t) + ' / ' + fmt(totalDuration);
+    }
+
+    function playScene(i) {
+      if (i >= scenes.length) { stop(); return; }
+      showScene(i);
+      sceneStart = Date.now();
+
+      // Play audio, then wait PAUSE_AFTER ms, then advance
+      stopAudio();
+      currentAudio = audioClips[i];
+      currentAudio.currentTime = 0;
+      currentAudio.play().catch(() => {});
+      currentAudio.onended = () => {
+        if (!playing || paused) return;
+        sceneTimer = setTimeout(() => {
+          elapsed += audioDurations[i];
+          playScene(i + 1);
+        }, PAUSE_AFTER);
+      };
+    }
+
+    function start() {
+      playing = true; paused = false; elapsed = 0; currentScene = 0;
+      totalDuration = audioDurations.reduce((s, d) => s + d, 0);
+      player.classList.add('playing');
+      overlay.classList.add('hidden');
+      pauseBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+      playScene(0);
+      progressInterval = setInterval(tick, 50);
+    }
+
+    function stop() {
+      playing = false; paused = false;
+      stopAudio();
+      clearTimeout(sceneTimer); clearInterval(progressInterval);
+      player.classList.remove('playing');
+      progressBar.style.width = '100%';
+      timeDisplay.textContent = fmt(totalDuration) + ' / ' + fmt(totalDuration);
+      showScene(scenes.length - 1);
+      setTimeout(() => player.classList.add('playing'), 300);
+    }
+
+    function togglePause() {
+      if (!playing) { start(); return; }
+      if (paused) {
+        paused = false;
+        if (currentAudio) currentAudio.play().catch(() => {});
+        pauseBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+        progressInterval = setInterval(tick, 50);
+      } else {
+        paused = true;
+        pauseBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+        if (currentAudio) currentAudio.pause();
+        clearTimeout(sceneTimer); clearInterval(progressInterval);
+      }
+    }
+
+    overlay.addEventListener('click', start);
+    playBtn.addEventListener('click', e => { e.stopPropagation(); start(); });
+    pauseBtn.addEventListener('click', togglePause);
+    restartBtn.addEventListener('click', () => { stopAudio(); clearTimeout(sceneTimer); clearInterval(progressInterval); start(); });
+  })();
+  </script>
+</body>
+</html>
